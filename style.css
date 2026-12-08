@@ -573,7 +573,7 @@ body.lightbox-open {
 .trong-hieu-halftone > .frame + p.p,
 .trong-hieu-halftone > .frame + p.tr-l-i,
 .trong-hieu-halftone > .frame + p.text-wrapper {
-  padding-bottom: 40px;
+  padding-bottom: 60px;
 }
 
 
@@ -601,7 +601,7 @@ body.lightbox-open {
   .trong-hieu-halftone > .frame + p.p,
   .trong-hieu-halftone > .frame + p.tr-l-i,
   .trong-hieu-halftone > .frame + p.text-wrapper {
-    padding-bottom: 24px;
+    padding-bottom: 35px;
   }
 
 }
