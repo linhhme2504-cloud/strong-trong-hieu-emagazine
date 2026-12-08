@@ -563,3 +563,46 @@ body.lightbox-open {
     transition: none !important;
   }
 }
+
+
+
+
+/* ===== KHOẢNG CÁCH GIỮA CÁC CÂU HỎI ===== */
+
+/* Desktop */
+.trong-hieu-halftone > .frame + p.p,
+.trong-hieu-halftone > .frame + p.tr-l-i,
+.trong-hieu-halftone > .frame + p.text-wrapper {
+  padding-bottom: 40px;
+}
+
+
+/* ===== RESPONSIVE ĐIỆN THOẠI ===== */
+
+@media (max-width: 700px) {
+
+  /* Video full chiều ngang */
+  .video-section {
+    width: 100%;
+  }
+
+  .video-frame {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+
+  .video-frame iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Khoảng cách sau mỗi câu trả lời */
+  .trong-hieu-halftone > .frame + p.p,
+  .trong-hieu-halftone > .frame + p.tr-l-i,
+  .trong-hieu-halftone > .frame + p.text-wrapper {
+    padding-bottom: 24px;
+  }
+
+}
+
