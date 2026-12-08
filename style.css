@@ -290,78 +290,61 @@ body {
   overflow: visible;
 }
 
-/* Chấm chưa đọc - 4px */
+/* Vạch chưa đọc */
+
 .timeline-ticks {
   position: absolute;
   left: 0;
   bottom: 0;
   width: 100%;
-  height: 10px;
+  height: 5px;
 
-  background-image: radial-gradient(
-    circle at 4px 5px,
-    #858585 2px,
-    transparent 2.1px
+  background: repeating-linear-gradient(
+    to right,
+    #858585 0px,
+    #858585 1px,
+    transparent 1px,
+    transparent 5px
   );
-
-  background-size: 8px 10px;
-  background-repeat: repeat-x;
-  background-position: left bottom;
 }
 
-/* Chấm đã đọc - 4px, màu vàng */
+/* Vạch đã đọc */
+
 .timeline-ticks-active {
   position: absolute;
   left: 0;
   bottom: 0;
   width: var(--progress);
-  height: 10px;
+  height: 15px;
 
-  background-image: radial-gradient(
-    circle at 4px 5px,
-    #FFE6A4 2px,
-    transparent 2.1px
+  background: repeating-linear-gradient(
+    to right,
+    #FFE6A4 0px,
+    #FFE6A4 1px,
+    transparent 1px,
+    transparent 5px
   );
-
-  background-size: 8px 10px;
-  background-repeat: repeat-x;
-  background-position: left bottom;
 
   transition: width 0.12s linear;
 }
 
-/* Vị trí 5 mốc chương */
+/* Vạch đánh dấu chương */
+
 .timeline-marks {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 10px;
+  height: 15px;
 
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   pointer-events: none;
 }
 
-/* Bỏ vạch dọc cũ */
 .timeline-marks span {
-  position: relative;
-  height: 10px;
-  border: none;
-}
-
-/* Chấm chương - 6px, gấp 1.5 lần */
-.timeline-marks span::before {
-  content: "";
-  position: absolute;
-  left: 1px;
-  bottom: 2px;
-
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-
-  background-color: #FFE6A4;
+  height: 15px;
+  border-left: 1px solid #FFE6A4;
 }
 
 
