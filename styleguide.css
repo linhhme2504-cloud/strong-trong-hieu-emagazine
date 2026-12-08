@@ -1,0 +1,36 @@
+@import url("https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css");
+* {
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0px;
+  min-height: 100%;
+}
+/* a blue color as a generic focus style */
+button:focus-visible {
+  outline: 2px solid #4a90e2 !important;
+  outline: -webkit-focus-ring-color auto 5px !important;
+}
+a {
+  text-decoration: none;
+}
+/* @FONTWARNING[{"type": "restricted", "family": "Darker Grotesque-Medium", "weight": "500", "style": "normal", "allowsCrossOrigin": false}] */
+
+@font-face {
+  font-family: "Darker Grotesque-Medium";
+  src: local("Darker Grotesque-Medium");
+}
+/* @FONTWARNING[{"type": "restricted", "family": "Be Vietnam Pro-SemiBold", "weight": "600", "style": "normal", "allowsCrossOrigin": false}] */
+
+@font-face {
+  font-family: "Be Vietnam Pro-SemiBold";
+  src: local("Be Vietnam Pro-SemiBold");
+}
+/* @FONTWARNING[{"type": "restricted", "family": "Darker Grotesque", "weight": "500", "style": "normal", "allowsCrossOrigin": false}] */
+
+@font-face {
+  font-family: "Darker Grotesque";
+  src: local("Darker Grotesque");
+}
