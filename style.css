@@ -277,8 +277,10 @@ body {
   color: #FFE6A4;
 }
 
-/* Khung vạch tiến độ */
 
+/* ===== TIMELINE DẠNG CHẤM TRÒN ===== */
+
+/* Khung chứa các chấm */
 .timeline-track {
   position: absolute;
   left: 1.5%;
@@ -288,61 +290,78 @@ body {
   overflow: visible;
 }
 
-/* Vạch chưa đọc */
-
+/* Chấm chưa đọc - 4px */
 .timeline-ticks {
   position: absolute;
   left: 0;
   bottom: 0;
   width: 100%;
-  height: 5px;
+  height: 10px;
 
-  background: repeating-linear-gradient(
-    to right,
-    #858585 0px,
-    #858585 1px,
-    transparent 1px,
-    transparent 5px
+  background-image: radial-gradient(
+    circle at 4px 5px,
+    #858585 2px,
+    transparent 2.1px
   );
+
+  background-size: 8px 10px;
+  background-repeat: repeat-x;
+  background-position: left bottom;
 }
 
-/* Vạch đã đọc */
-
+/* Chấm đã đọc - 4px, màu vàng */
 .timeline-ticks-active {
   position: absolute;
   left: 0;
   bottom: 0;
   width: var(--progress);
-  height: 15px;
+  height: 10px;
 
-  background: repeating-linear-gradient(
-    to right,
-    #FFE6A4 0px,
-    #FFE6A4 1px,
-    transparent 1px,
-    transparent 5px
+  background-image: radial-gradient(
+    circle at 4px 5px,
+    #FFE6A4 2px,
+    transparent 2.1px
   );
+
+  background-size: 8px 10px;
+  background-repeat: repeat-x;
+  background-position: left bottom;
 
   transition: width 0.12s linear;
 }
 
-/* Vạch đánh dấu chương */
-
+/* Vị trí 5 mốc chương */
 .timeline-marks {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 15px;
+  height: 10px;
 
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   pointer-events: none;
 }
 
+/* Bỏ vạch dọc cũ */
 .timeline-marks span {
-  height: 15px;
-  border-left: 1px solid #FFE6A4;
+  position: relative;
+  height: 10px;
+  border: none;
+}
+
+/* Chấm chương - 6px, gấp 1.5 lần */
+.timeline-marks span::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  bottom: 2px;
+
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+
+  background-color: #FFE6A4;
 }
 
 
