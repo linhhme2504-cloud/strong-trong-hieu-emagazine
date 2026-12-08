@@ -54,7 +54,7 @@ body {
 /* Tiêu đề chương */
 
 .trong-hieu-halftone > img.tieu-de {
-  width: min(500px, calc(100% - 32px));
+  width: min(700px, calc(100% - 32px));
   height: auto;
   aspect-ratio: auto;
   object-fit: contain;
