@@ -799,3 +799,38 @@ body.lightbox-open {
     object-fit: contain;
   }
 }
+
+
+
+/* ==========================================
+   TỐI ƯU TYPOGRAPHY MOBILE
+   ========================================== */
+
+@media (max-width: 700px) {
+
+  /* 1. Tiêu đề chương SVG: rộng 60%, căn giữa */
+  .trong-hieu-halftone > img.tieu-de {
+    width: 60vw;
+    max-width: 60vw;
+    height: auto;
+
+    align-self: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* 2. Thu nhỏ chữ câu hỏi */
+  .trong-hieu-halftone .frame .div {
+    font-size: 18px;
+    line-height: 1.45;
+  }
+
+  /* 3. Thu nhỏ chữ câu trả lời */
+  .trong-hieu-halftone > p.p,
+  .trong-hieu-halftone > p.tr-l-i,
+  .trong-hieu-halftone > p.text-wrapper {
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+}
