@@ -1228,60 +1228,79 @@ document.addEventListener("DOMContentLoaded", () => {
      2. HIỆU ỨNG CÂU HỎI / CÂU TRẢ LỜI
      ===================================== */
 
-  const qaElements = [];
+/* =====================================
+   2. Q&A REVEAL - KHÔI PHỤC BẢN GỐC
+   ===================================== */
 
-  article.querySelectorAll(
-    ":scope > .frame"
-  ).forEach(question => {
+const qaElements = [];
 
-    const answer = question.nextElementSibling;
+article.querySelectorAll(
+  ":scope > .frame"
+).forEach(question => {
 
-    if (
-      !answer ||
-      !answer.matches(
-        "p.p, p.tr-l-i, p.text-wrapper"
-      )
-    ) return;
-
-    question.classList.add(
-      "qa-motion",
-      "qa-question"
-    );
-
-    answer.classList.add(
-      "qa-motion",
-      "qa-answer"
-    );
-
-    question.setAttribute(
-      "data-qa-reveal",
-      ""
-    );
-
-    answer.setAttribute(
-      "data-qa-reveal",
-      ""
-    );
-
-    qaElements.push(
-      question,
-      answer
-    );
-  });
+  const answer = question.nextElementSibling;
 
   if (
-    reducedMotion ||
-    !("IntersectionObserver" in window)
-  ) {
+    !answer ||
+    !answer.matches(
+      "p.p, p.tr-l-i, p.text-wrapper"
+    )
+  ) return;
 
-    qaElements.forEach(element => {
-      element.classList.add("is-visible");
-    });
+  question.classList.add(
+    "qa-motion",
+    "qa-question"
+  );
 
-  } else {
+  answer.classList.add(
+    "qa-motion",
+    "qa-answer"
+  );
 
-    const qaObserver =
-      new IntersectionObserver(entries => {
+  question.setAttribute(
+    "data-qa-reveal",
+    ""
+  );
+
+  answer.setAttribute(
+    "data-qa-reveal",
+    ""
+  );
+
+  qaElements.push(question, answer);
+});
+
+if (
+  reducedMotion ||
+  !("IntersectionObserver" in window)
+) {
+
+  qaElements.forEach(element => {
+    element.classList.add("is-visible");
+  });
+
+} else {
+
+  let qaObserver = null;
+
+  function setupQAObserver() {
+
+    if (qaObserver) {
+      qaObserver.disconnect();
+    }
+
+    // Giữ đúng vùng kích hoạt của bản gốc
+    const timelineHeight = timeline
+      ? timeline.getBoundingClientRect().height
+      : 125;
+
+    const safeArea = Math.min(
+      timelineHeight + 60,
+      window.innerHeight * 0.45
+    );
+
+    qaObserver = new IntersectionObserver(
+      entries => {
 
         entries.forEach(entry => {
 
@@ -1297,35 +1316,47 @@ document.addEventListener("DOMContentLoaded", () => {
 
         });
 
-      }, {
+      },
+      {
         threshold: 0,
-        rootMargin: "30% 0px 30% 0px"
-      });
+        rootMargin:
+          `0px 0px -${safeArea}px 0px`
+      }
+    );
 
     qaElements.forEach(element => {
 
-      const box =
+      const rect =
         element.getBoundingClientRect();
 
-      if (
-        box.top < window.innerHeight * 1.3 &&
-        box.bottom > -window.innerHeight * 0.3
-      ) {
+      // Phần đã cuộn qua: hiển thị luôn
+      if (rect.bottom < 0) {
 
         element.classList.add(
           "is-visible"
         );
 
-      } else {
+      } else if (
+        !element.classList.contains(
+          "is-visible"
+        )
+      ) {
 
-        qaObserver.observe(
-          element
-        );
+        qaObserver.observe(element);
 
       }
 
     });
   }
+
+  setupQAObserver();
+
+  window.addEventListener(
+    "resize",
+    setupQAObserver
+  );
+}
+
 
 
   /* =====================================
