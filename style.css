@@ -651,3 +651,79 @@ body.lightbox-open {
     transition: none !important;
   }
 }
+
+
+/* ==========================================
+   TIMELINE - VẠCH MỌC LÊN KHI CUỘN
+   ========================================== */
+
+/* Giữ nguyên khoảng cách vạch và vị trí */
+.timeline-ticks > span {
+  position: relative;
+  display: block;
+
+  flex: 0 0 1px;
+  width: 1px;
+  height: 5px;
+
+  background-color: #858585 !important;
+  border: none;
+  overflow: visible;
+}
+
+/* Vạch chương giảm còn 75%: 15 -> 11.25px */
+.timeline-ticks > span.is-chapter {
+  height: 11.25px;
+}
+
+/* 
+   Phần vàng mọc lên từ dưới.
+   Ban đầu thu nhỏ về 0 theo chiều dọc.
+*/
+.timeline-ticks > span::after {
+  content: "";
+  position: absolute;
+
+  left: 0;
+  bottom: 0;
+
+  width: 1px;
+  height: 8px;
+
+  background-color: #FFE6A4;
+
+  transform: scaleY(0);
+  transform-origin: bottom center;
+
+  transition: transform 0.32s
+    cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Vạch chương khi đọc cao 11.25px */
+.timeline-ticks > span.is-chapter::after {
+  height: 11.25px;
+}
+
+/* Khi cuộn đến vạch: vàng mọc lên */
+.timeline-ticks > span.is-read::after {
+  transform: scaleY(1);
+}
+
+/* Giữ phần nền vạch màu xám để
+   hiệu ứng mọc lên nhìn rõ */
+.timeline-ticks > span.is-read {
+  background-color: #858585 !important;
+}
+
+/* Cuộn ngược: vạch vàng hạ xuống */
+.timeline-ticks > span:not(.is-read)::after {
+  transform: scaleY(0);
+}
+
+/* Hỗ trợ người dùng tắt chuyển động */
+@media (prefers-reduced-motion: reduce) {
+  .timeline-ticks > span::after {
+    transition: none !important;
+  }
+}
+
