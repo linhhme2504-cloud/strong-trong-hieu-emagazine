@@ -127,7 +127,7 @@ html {
 /* Mobile: 30px */
 @media (max-width: 700px) {
   .trong-hieu-halftone > .frame + p.p {
-    margin-bottom: 24px;
+    margin-bottom: 40px;
   }
 }
 /* =====================================
