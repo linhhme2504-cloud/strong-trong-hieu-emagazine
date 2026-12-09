@@ -727,3 +727,38 @@ body.lightbox-open {
   }
 }
 
+
+/* ==========================================
+   TIMELINE FADE IN SAU ẢNH BÌA
+   ========================================== */
+
+/* Mặc định ẩn toàn bộ timeline */
+.reading-timeline {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transform: translateY(10px);
+
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease,
+    visibility 0.6s ease;
+}
+
+/* Hiện dần khi cuộn gần hết ảnh bìa */
+.reading-timeline.timeline-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+
+  transform: translateY(0);
+}
+
+/* Giảm chuyển động nếu người dùng yêu cầu */
+@media (prefers-reduced-motion: reduce) {
+  .reading-timeline {
+    transition: none;
+    transform: none;
+  }
+}
