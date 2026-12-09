@@ -196,7 +196,64 @@ html {
   transform: none;
 }
 
-/* 06 TIMELINE */
+/*  06. TIMELINE*/
+
+.reading-timeline {
+  --progress: 0%;
+
+  position: fixed;
+  left: 0;
+  bottom: 0;
+
+  width: 100%;
+  height: 125px;
+  z-index: 9999;
+  border: none;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(2, 96, 175, 0) 0%,
+    rgba(2, 96, 175, 1) 100%
+  );
+}
+
+/* Giữ nhãn nhỏ, cùng vị trí ban đầu */
+.timeline-labels {
+  position: absolute;
+  left: 1.5%;
+  right: 1.5%;
+  bottom: 29px;
+
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.timeline-labels a {
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+
+  color: #858585;
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition: color .3s ease;
+}
+
+.timeline-labels a:hover,
+.timeline-labels a.active,
+.timeline-labels a:focus-visible {
+  color: #FFE6A4;
+}
+
+.timeline-labels a:focus-visible {
+  outline: 1px solid #FFE6A4;
+  outline-offset: 2px;
+}
+
+Code cũ đây đúng không
+
+/* ===== TIMELINE DẠNG CHẤM TRÒN ===== */
 
 /* Khung chứa các chấm */
 .timeline-track {
@@ -263,6 +320,23 @@ html {
 .timeline-marks span {
   height: 15px;
   border-left: 1px solid #FFE6A4;
+}
+
+.timeline-marks span {
+  position: relative;
+  height: 10px;
+}
+
+.timeline-marks span::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  bottom: 2px;
+
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #FFE6A4;
 }
 
 /* =======================================
