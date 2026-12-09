@@ -1331,15 +1331,25 @@ if (
      3. SCROLL REVEAL CHO ARTWORK
      ===================================== */
 
-  const visualElements = [
-    ...article.children
-  ].filter(element => {
+  
+const visualElements = [
+  ...article.children
+].filter(element => {
 
-    return element.matches(
-      "img.img, img.tieu-de, .video-section"
-    );
+  // Các ảnh và video đang có hiệu ứng
+  const originalVisual = element.matches(
+    "img.img, img.tieu-de, .video-section"
+  );
 
-  });
+  // Mobile: thêm ảnh quote 6 vào hiệu ứng Fade
+  const mobileQuote =
+    window.matchMedia("(max-width: 700px)").matches &&
+    element.matches(".quote-door");
+
+  return originalVisual || mobileQuote;
+
+});
+
 
   if (
     reducedMotion ||
