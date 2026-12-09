@@ -1,9 +1,9 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600&family=Darker+Grotesque:wght@500&display=swap');
 
-/* =======================================
+/* =====================================
    01. BỐ CỤC CHUNG
-   ======================================= */
+   ===================================== */
 
 html,
 body {
@@ -17,18 +17,16 @@ html {
 }
 
 .trong-hieu-halftone {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 40px;
-
-  position: relative;
   width: 100%;
-  min-height: 100vh;
   height: auto;
-
-  padding-bottom: 0;
+  min-height: 100vh;
   margin-bottom: 0;
+  padding-bottom: 0;
   background: #0260AF;
 }
 
@@ -43,15 +41,14 @@ html {
   outline-offset: 4px;
 }
 
-/* =======================================
+/* =====================================
    02. HÌNH ẢNH
-   ======================================= */
+   ===================================== */
 
 .trong-hieu-halftone > img.img {
   width: 100%;
   max-width: none;
   height: auto;
-  aspect-ratio: auto;
   object-fit: contain;
   flex-shrink: 0;
 }
@@ -59,38 +56,21 @@ html {
 .trong-hieu-halftone > img.tieu-de {
   width: min(832px, calc(100% - 32px));
   height: auto;
-  aspect-ratio: auto;
   object-fit: contain;
   flex-shrink: 0;
   scroll-margin-top: 20px;
 }
 
-.trong-hieu-halftone > img.artboard-copy,
-.trong-hieu-halftone > img.artboard-copy-2,
-.trong-hieu-halftone > img.artboard-copy-3,
-.trong-hieu-halftone > img.artboard-copy-4,
-.trong-hieu-halftone > img.artboard-2,
-.trong-hieu-halftone > img.artboard-3,
-.trong-hieu-halftone > img.artboard-4,
-.trong-hieu-halftone > img.img-3,
-.trong-hieu-halftone > img.img-4 {
-  width: 100%;
-  height: auto;
-  aspect-ratio: auto;
-  object-fit: contain;
-  flex-shrink: 0;
-}
-
-/* =======================================
+/* =====================================
    03. CÂU HỎI VÀ CÂU TRẢ LỜI
-   ======================================= */
+   ===================================== */
 
 .trong-hieu-halftone .frame {
+  position: relative;
   display: flex;
-  width: min(831px, calc(100% - 32px));
   align-items: flex-start;
   gap: 40px;
-  position: relative;
+  width: min(831px, calc(100% - 32px));
   flex: 0 0 auto;
 }
 
@@ -99,7 +79,6 @@ html {
   height: 38px;
   min-width: 38px;
   flex: 0 0 38px;
-  aspect-ratio: 1;
   object-fit: contain;
   transition: transform .3s ease;
 }
@@ -111,19 +90,18 @@ html {
 .trong-hieu-halftone .frame .div {
   flex: 1;
   min-width: 0;
-  width: auto;
   margin: -1px 0 0;
 
   font-family: "Be Vietnam Pro", sans-serif;
   font-size: 31px;
   font-weight: 600;
-  line-height: normal;
+  line-height: 1.35;
   color: #FFE6A4;
 }
 
-.trong-hieu-halftone .text-wrapper,
+.trong-hieu-halftone .p,
 .trong-hieu-halftone .tr-l-i,
-.trong-hieu-halftone .p {
+.trong-hieu-halftone .text-wrapper {
   position: relative;
   width: min(650px, calc(100% - 32px));
   max-width: calc(100% - 32px);
@@ -132,30 +110,42 @@ html {
   font-size: 20px;
   font-weight: 500;
   line-height: 29.4px;
-  letter-spacing: 0;
   color: #FFFFFF;
 }
 
-.trong-hieu-halftone .text-wrapper,
-.trong-hieu-halftone .tr-l-i {
+.trong-hieu-halftone .tr-l-i,
+.trong-hieu-halftone .text-wrapper {
   text-align: justify;
 }
 
-/* Văn bản luôn hiển thị ngay */
-.trong-hieu-halftone > .frame,
-.trong-hieu-halftone > p.p,
-.trong-hieu-halftone > p.tr-l-i,
-.trong-hieu-halftone > p.text-wrapper,
-.trong-hieu-halftone > .qa-motion,
-.trong-hieu-halftone > .qa-motion.is-visible {
-  opacity: 1 !important;
-  transform: none !important;
-  filter: none !important;
+/* =====================================
+   04. HIỆU ỨNG CÂU HỎI / CÂU TRẢ LỜI
+   ===================================== */
+
+/* Chỉ ẩn phần tử đã được JS quản lý */
+@media (prefers-reduced-motion: no-preference) {
+
+  html body .trong-hieu-halftone
+  > .qa-motion[data-qa-reveal] {
+    opacity: 0 !important;
+    transform: translateY(24px) !important;
+    filter: none !important;
+
+    transition:
+      opacity .52s ease,
+      transform .52s cubic-bezier(.22, 1, .36, 1) !important;
+  }
+
+  html body .trong-hieu-halftone
+  > .qa-motion[data-qa-reveal].is-visible {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+  }
 }
 
-/* =======================================
-   04. VIDEO
-   ======================================= */
+/* =====================================
+   05. VIDEO
+   ===================================== */
 
 .video-section {
   width: 50%;
@@ -174,10 +164,9 @@ html {
   border: 0;
 }
 
-/* =======================================
-   05. SCROLL REVEAL
-   Chỉ dùng cho hình, video và tiêu đề
-   ======================================= */
+/* =====================================
+   06. SCROLL REVEAL CHO ARTWORK
+   ===================================== */
 
 .trong-hieu-halftone .fx-hidden,
 .trong-hieu-halftone .fx-show {
@@ -196,9 +185,9 @@ html {
   transform: none;
 }
 
-/* =======================================
-   06. TIMELINE
-   ======================================= */
+/* =====================================
+   07. TIMELINE
+   ===================================== */
 
 .reading-timeline {
   --progress: 0%;
@@ -206,10 +195,10 @@ html {
   position: fixed;
   left: 0;
   bottom: 0;
+  z-index: 9999;
 
   width: 100%;
   height: 125px;
-  z-index: 9999;
   border: none;
 
   background: linear-gradient(
@@ -217,9 +206,27 @@ html {
     rgba(2, 96, 175, 0) 0%,
     rgba(2, 96, 175, 1) 100%
   );
+
+  /* Fade In khi gần hết ảnh bìa */
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(10px);
+
+  transition:
+    opacity .6s ease,
+    transform .6s ease,
+    visibility .6s ease;
 }
 
-/* Giữ tên chương nhỏ và đúng vị trí cũ */
+.reading-timeline.timeline-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* Nhãn chương: kích thước và vị trí nhỏ */
 .timeline-labels {
   position: absolute;
   left: 1.5%;
@@ -234,11 +241,10 @@ html {
   font-family: Arial, sans-serif;
   font-size: 10px;
   font-weight: 400;
-
   color: #858585;
-  text-decoration: none;
-  white-space: nowrap;
 
+  white-space: nowrap;
+  text-decoration: none;
   transition: color .3s ease;
 }
 
@@ -253,10 +259,7 @@ html {
   outline-offset: 2px;
 }
 
-/* =======================================
-   MỘT DÃY VẠCH ĐỀU DUY NHẤT
-   ======================================= */
-
+/* Một dãy vạch duy nhất */
 .timeline-track {
   position: absolute;
   left: 1.5%;
@@ -266,45 +269,65 @@ html {
   overflow: visible;
 }
 
-/* Vạch do JavaScript tạo, khoảng cách đều */
 .timeline-ticks {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 15px;
 
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
 
+  height: 15px;
   background: none;
   pointer-events: none;
 }
 
-/* Vạch thường: 1 x 5 px */
+/* Vạch xám mặc định */
 .timeline-ticks > span {
+  position: relative;
   display: block;
   flex: 0 0 1px;
   width: 1px;
   height: 5px;
-  background-color: #858585;
-  border: 0;
+  background: #858585;
 }
 
-/* Vạch gần mốc chương: nhô cao lên 15 px */
+/* Vạch chương = 3/4 chiều cao cũ */
 .timeline-ticks > span.is-chapter {
-  height: 15px;
+  height: 11.25px;
 }
 
-/* Vạch đã đọc */
-.timeline-ticks > span.is-read {
-  background-color: #FFE6A4;
+/* Vạch vàng mọc lên từ dưới */
+.timeline-ticks > span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+
+  width: 1px;
+  height: 8px;
+  background: #FFE6A4;
+
+  transform: scaleY(0);
+  transform-origin: bottom center;
+
+  transition:
+    transform .32s cubic-bezier(.22, 1, .36, 1);
 }
 
-/* =======================================
-   07. TRÍCH DẪN NỔI BẬT
-   ======================================= */
+.timeline-ticks > span.is-chapter::after {
+  height: 11.25px;
+}
+
+.timeline-ticks > span.is-read::after {
+  transform: scaleY(1);
+}
+
+/* =====================================
+   08. TRÍCH DẪN NỔI BẬT
+   ===================================== */
 
 .trong-hieu-halftone > .chapter-pullquote {
   position: relative;
@@ -327,36 +350,126 @@ html {
   font-family: "Be Vietnam Pro", sans-serif;
   font-size: 12px;
   font-weight: 600;
-  line-height: 1.2;
   letter-spacing: .09em;
   text-transform: uppercase;
 }
 
 .chapter-pullquote blockquote {
   margin: 0;
-
   color: #FFE6A4;
   font-family: "Be Vietnam Pro", sans-serif;
   font-size: clamp(22px, 2.35vw, 29px);
   font-weight: 600;
   line-height: 1.5;
-  overflow-wrap: anywhere;
 }
 
-/* =======================================
-   08. CUSTOM CURSOR
-   ======================================= */
+/* =====================================
+   09. HIỆU ỨNG 3 ẢNH MỞ HAI BÊN
+   ===================================== */
+
+/*
+  LEFT:   Artboard 1 copy 8.png
+  CENTER: Artboard 1 copy 6.png
+  RIGHT:  Artboard 1 copy 9.png
+
+  Tỷ lệ được xác định theo ảnh mẫu
+  có kích thước 1901 x 550.
+*/
+
+.trong-hieu-halftone > .quote-door {
+  --left-shift: 0px;
+  --right-shift: 0px;
+
+  position: relative;
+  box-sizing: border-box;
+
+  width: 100%;
+  aspect-ratio: 1901 / 550;
+
+  overflow: hidden;
+  isolation: isolate;
+  background: #0260AF;
+}
+
+.quote-door > div {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.quote-door > div > img {
+  position: relative;
+  display: block;
+
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+
+  object-fit: fill;
+}
+
+/* Phần quote nằm ở lớp sau */
+.quote-door__center {
+  left: 23.04%;
+  width: 53.56%;
+  z-index: 1;
+
+  opacity: 0;
+  transition: opacity .65s ease .18s;
+}
+
+/* Ảnh bên trái */
+.quote-door__left {
+  left: 0;
+  width: 23.04%;
+  z-index: 2;
+
+  transform: translate3d(
+    var(--left-shift), 0, 0
+  );
+
+  transition:
+    transform 1.15s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Ảnh bên phải */
+.quote-door__right {
+  right: 0;
+  width: 23.40%;
+  z-index: 2;
+
+  transform: translate3d(
+    calc(-1 * var(--right-shift)), 0, 0
+  );
+
+  transition:
+    transform 1.15s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Cuộn tới: mở sang hai phía */
+.quote-door.is-open .quote-door__left,
+.quote-door.is-open .quote-door__right {
+  transform: translate3d(0, 0, 0);
+}
+
+/* Trích dẫn hiện dần */
+.quote-door.is-open .quote-door__center {
+  opacity: 1;
+}
+
+/* =====================================
+   10. CUSTOM CURSOR
+   ===================================== */
 
 @media (hover: hover) and (pointer: fine) {
 
-  /* Ẩn con trỏ mặc định ngoài vùng văn bản */
   html.strong-cursor-on,
   html.strong-cursor-on
   *:not(iframe):not(input):not(textarea):not(select) {
     cursor: none !important;
   }
 
-  /* Chữ I khi rê vào phần phỏng vấn */
   html.strong-cursor-on
   .trong-hieu-halftone > p.p,
 
@@ -376,11 +489,6 @@ html {
   .trong-hieu-halftone .chapter-pullquote figcaption {
     cursor: text !important;
     user-select: text;
-  }
-
-  html.strong-cursor-on input,
-  html.strong-cursor-on textarea {
-    cursor: text !important;
   }
 
   .strong-cursor {
@@ -419,17 +527,9 @@ html {
   }
 
   .strong-cursor[data-mode="normal"]
-  .cursor-normal {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-
+  .cursor-normal,
   .strong-cursor[data-mode="explore"]
-  .cursor-explore {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-
+  .cursor-explore,
   .strong-cursor[data-mode="reveal"]
   .cursor-reveal {
     opacity: 1;
@@ -441,7 +541,6 @@ html {
   }
 }
 
-/* Ngôi sao xuyên màu theo pixel */
 .strong-cursor[data-mode="normal"] {
   mix-blend-mode: difference !important;
   pointer-events: none;
@@ -450,16 +549,11 @@ html {
 .strong-cursor[data-mode="normal"]
 .cursor-normal path {
   fill: #FFFFFF !important;
-  transition: none;
 }
 
-/* =======================================
-   09. LIGHTBOX
-   ======================================= */
-
-.trong-hieu-halftone > img.img {
-  cursor: pointer;
-}
+/* =====================================
+   11. LIGHTBOX
+   ===================================== */
 
 .image-lightbox {
   position: fixed;
@@ -491,9 +585,9 @@ html {
 
 .image-lightbox img {
   display: block;
-
   max-width: 95vw;
   max-height: 90vh;
+
   width: auto;
   height: auto;
   object-fit: contain;
@@ -515,29 +609,23 @@ html {
   position: absolute;
   top: 22px;
   right: 30px;
-
-  border: none;
-  background: transparent;
-
-  font-size: 36px;
-  color: #FFE6A4;
-  cursor: pointer;
   z-index: 2;
 
-  transition: transform .3s ease;
-}
+  border: 0;
+  background: transparent;
+  color: #FFE6A4;
 
-.lightbox-close:hover {
-  transform: rotate(90deg);
+  font-size: 36px;
+  cursor: pointer;
 }
 
 body.lightbox-open {
   overflow: hidden;
 }
 
-/* =======================================
-   10. ACCESSIBILITY
-   ======================================= */
+/* =====================================
+   12. ACCESSIBILITY
+   ===================================== */
 
 .sr-only {
   position: absolute !important;
@@ -569,15 +657,14 @@ body.lightbox-open {
   top: 12px;
 }
 
-/* =======================================
-   11. RESPONSIVE
-   ======================================= */
+/* =====================================
+   13. RESPONSIVE
+   ===================================== */
 
 @media (max-width: 700px) {
 
   .trong-hieu-halftone {
     gap: 24px;
-    padding-bottom: 0;
   }
 
   .trong-hieu-halftone .frame {
@@ -596,7 +683,6 @@ body.lightbox-open {
     height: 95px;
   }
 
-  /* Giữ nhãn chương mobile như cũ */
   .timeline-labels {
     bottom: 27px;
   }
@@ -613,17 +699,26 @@ body.lightbox-open {
 
   .chapter-pullquote blockquote {
     font-size: 21px;
-    line-height: 1.48;
   }
 
   .image-lightbox {
     padding: 16px;
   }
+
+  /* Mobile: hiện luôn layout ảnh hoàn chỉnh */
+  .quote-door__left,
+  .quote-door__right {
+    transform: none !important;
+  }
+
+  .quote-door__center {
+    opacity: 1 !important;
+  }
 }
 
-/* =======================================
-   12. REDUCED MOTION
-   ======================================= */
+/* =====================================
+   14. REDUCED MOTION
+   ===================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -631,217 +726,26 @@ body.lightbox-open {
     scroll-behavior: auto;
   }
 
-  .trong-hieu-halftone *,
-  .trong-hieu-halftone *::before,
-  .trong-hieu-halftone *::after {
-    transition: none !important;
-    animation: none !important;
-  }
-
-  .trong-hieu-halftone .fx-hidden,
-  .trong-hieu-halftone .fx-show {
+  .qa-motion,
+  .fx-hidden,
+  .fx-show {
     opacity: 1 !important;
     transform: none !important;
+    transition: none !important;
   }
 
+  .timeline-ticks > span::after,
+  .quote-door__left,
+  .quote-door__right,
+  .quote-door__center,
   .strong-cursor .cursor-icon,
   .image-lightbox,
-  .image-lightbox img,
-  .lightbox-close {
+  .image-lightbox img {
     transition: none !important;
   }
-}
 
-
-/* ==========================================
-   TIMELINE - VẠCH MỌC LÊN KHI CUỘN
-   ========================================== */
-
-/* Giữ nguyên khoảng cách vạch và vị trí */
-.timeline-ticks > span {
-  position: relative;
-  display: block;
-
-  flex: 0 0 1px;
-  width: 1px;
-  height: 5px;
-
-  background-color: #858585 !important;
-  border: none;
-  overflow: visible;
-}
-
-/* Vạch chương giảm còn 75%: 15 -> 11.25px */
-.timeline-ticks > span.is-chapter {
-  height: 11.25px;
-}
-
-/* 
-   Phần vàng mọc lên từ dưới.
-   Ban đầu thu nhỏ về 0 theo chiều dọc.
-*/
-.timeline-ticks > span::after {
-  content: "";
-  position: absolute;
-
-  left: 0;
-  bottom: 0;
-
-  width: 1px;
-  height: 8px;
-
-  background-color: #FFE6A4;
-
-  transform: scaleY(0);
-  transform-origin: bottom center;
-
-  transition: transform 0.32s
-    cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Vạch chương khi đọc cao 11.25px */
-.timeline-ticks > span.is-chapter::after {
-  height: 11.25px;
-}
-
-/* Khi cuộn đến vạch: vàng mọc lên */
-.timeline-ticks > span.is-read::after {
-  transform: scaleY(1);
-}
-
-/* Giữ phần nền vạch màu xám để
-   hiệu ứng mọc lên nhìn rõ */
-.timeline-ticks > span.is-read {
-  background-color: #858585 !important;
-}
-
-/* Cuộn ngược: vạch vàng hạ xuống */
-.timeline-ticks > span:not(.is-read)::after {
-  transform: scaleY(0);
-}
-
-/* Hỗ trợ người dùng tắt chuyển động */
-@media (prefers-reduced-motion: reduce) {
-  .timeline-ticks > span::after {
-    transition: none !important;
-  }
-}
-
-
-/* ==========================================
-   TIMELINE FADE IN SAU ẢNH BÌA
-   ========================================== */
-
-/* Mặc định ẩn toàn bộ timeline */
-.reading-timeline {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-
-  transform: translateY(10px);
-
-  transition:
-    opacity 0.6s ease,
-    transform 0.6s ease,
-    visibility 0.6s ease;
-}
-
-/* Hiện dần khi cuộn gần hết ảnh bìa */
-.reading-timeline.timeline-visible {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-
-  transform: translateY(0);
-}
-
-/* Giảm chuyển động nếu người dùng yêu cầu */
-@media (prefers-reduced-motion: reduce) {
   .reading-timeline {
-    transition: none;
     transform: none;
+    transition: none;
   }
-}
-
-
-
-
-
-
-
-.quote-split-section {
-  position: relative;
-  width: 100%;
-  padding: 80px 0;
-  overflow: hidden;
-}
-
-.quote-split-wrap {
-  position: relative;
-  width: min(1600px, 100%);
-  margin: 0 auto;
-  min-height: 560px; /* chỉnh theo ảnh thật */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* Quote ở giữa */
-.quote-center {
-  position: relative;
-  z-index: 1;
-  width: min(780px, 46vw);
-}
-
-.quote-center-img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-/* 2 ảnh hai bên */
-.split-image {
-  position: absolute;
-  top: 0;
-  width: min(430px, 23vw);
-  z-index: 2;
-  transition:
-    transform 1.2s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 1.2s ease;
-  will-change: transform;
-}
-
-.split-image img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-/* vị trí cuối cùng như layout gốc */
-.split-left {
-  left: 0;
-  transform: translateX(50%);
-}
-
-.split-right {
-  right: 0;
-  transform: translateX(-50%);
-}
-
-/* trạng thái ban đầu: kéo cả 2 ảnh vào giữa */
-.quote-split-section:not(.is-active) .split-left {
-  transform: translateX(105%);
-}
-
-.quote-split-section:not(.is-active) .split-right {
-  transform: translateX(-105%);
-}
-
-/* khi active: mở ra 2 bên */
-.quote-split-section.is-active .split-left {
-  transform: translateX(0);
-}
-
-.quote-split-section.is-active .split-right {
-  transform: translateX(0);
 }
