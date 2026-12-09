@@ -761,3 +761,41 @@ body.lightbox-open {
     transition: none;
   }
 }
+
+/* MOBILE: CHỈ HIỂN THỊ ẢNH QUOTE 6 */
+
+@media (max-width: 700px) {
+
+  .trong-hieu-halftone > .quote-door {
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    overflow: visible;
+  }
+
+  /* Ẩn ảnh trái và phải */
+  .quote-door > .quote-door__left,
+  .quote-door > .quote-door__right {
+    display: none !important;
+  }
+
+  /* Ảnh giữa chiếm toàn bộ chiều rộng */
+  .quote-door > .quote-door__center {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    width: 100%;
+    height: auto;
+
+    opacity: 1 !important;
+    transition: none !important;
+  }
+
+  .quote-door > .quote-door__center > img {
+    display: block;
+    width: 100% !important;
+    height: auto !important;
+    object-fit: contain;
+  }
+}
