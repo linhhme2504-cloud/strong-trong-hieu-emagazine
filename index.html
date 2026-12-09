@@ -3,273 +3,18 @@
 <html lang="vi">
 
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
 
-<title>(S)TRONG Trọng Hiếu – 35 Questions</title>
+  <title>(S)TRONG Trọng Hiếu – 35 Questions</title>
 
-<meta
-  name="description"
-  content="35 câu hỏi cùng (S)TRONG Trọng Hiếu về hạnh phúc, nghệ thuật, gia đình và cuộc sống."
->
+  <meta name="description"
+        content="35 câu hỏi cùng (S)TRONG Trọng Hiếu về hạnh phúc, nghệ thuật, gia đình và cuộc sống.">
 
-<link rel="stylesheet" href="globals.css">
-<link rel="stylesheet" href="styleguide.css">
-<link rel="stylesheet" href="style.css">
-
-<style>
-/* ======================================
-   EMAGAZINE — CẢI THIỆN TRẢI NGHIỆM
-   ====================================== */
-
-.trong-hieu-halftone {
-  height: auto !important;
-  min-height: 100vh;
-  padding-bottom: 0;
-}
-
-/* Tiêu đề dành cho trình đọc màn hình */
-.sr-only {
-  position: absolute !important;
-  width: 1px !important;
-  height: 1px !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  overflow: hidden !important;
-  white-space: nowrap !important;
-  clip-path: inset(50%) !important;
-  border: 0 !important;
-}
-
-.trong-hieu-halftone > img.tieu-de {
-  scroll-margin-top: 20px;
-}
-
-/* Bỏ qua thanh điều hướng */
-.skip-link {
-  position: fixed;
-  top: -80px;
-  left: 12px;
-  z-index: 2147483647;
-  padding: 10px 14px;
-  background: #FFE6A4;
-  color: #0260AF;
-  font: 600 14px/1.3 "Be Vietnam Pro", Arial, sans-serif;
-  text-decoration: none;
-}
-
-.skip-link:focus {
-  top: 12px;
-}
-
-/* ======================================
-   THANH ĐIỀU HƯỚNG CHƯƠNG
-   ====================================== */
-
-.reading-timeline .timeline-labels {
-  align-items: end;
-  bottom: 30px;
-  z-index: 2;
-}
-
-.reading-timeline .timeline-labels a {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 46px;
-  box-sizing: border-box;
-  padding: 8px 8px 10px;
-  color: #EEF3F8;
-  font-family: "Be Vietnam Pro", Arial, sans-serif;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.25;
-  white-space: nowrap;
-  text-align: center;
-  text-decoration: none;
-  opacity: 0.87;
-  transition: color .15s ease, opacity .15s ease;
-}
-
-.reading-timeline .timeline-labels a:hover,
-.reading-timeline .timeline-labels a:focus-visible,
-.reading-timeline .timeline-labels a.active {
-  color: #FFE6A4;
-  opacity: 1;
-}
-
-.reading-timeline .timeline-labels a.active::after,
-.reading-timeline .timeline-labels a:focus-visible::after {
-  content: "";
-  position: absolute;
-  width: min(70%, 90px);
-  height: 2px;
-  left: 50%;
-  bottom: 3px;
-  transform: translateX(-50%);
-  background: #FFE6A4;
-  border-radius: 99px;
-}
-
-.reading-timeline .timeline-labels a:focus-visible {
-  outline: 2px solid #FFE6A4;
-  outline-offset: -2px;
-}
-
-/* ======================================
-   VĂN BẢN LUÔN HIỂN THỊ
-   ====================================== */
-
-.trong-hieu-halftone > .qa-motion,
-.trong-hieu-halftone > .qa-motion.is-visible,
-.trong-hieu-halftone > .frame,
-.trong-hieu-halftone > p.p,
-.trong-hieu-halftone > p.tr-l-i,
-.trong-hieu-halftone > p.text-wrapper {
-  opacity: 1 !important;
-  transform: none !important;
-  filter: none !important;
-  transition: none !important;
-}
-
-/* Chỉ artwork và video có Scroll Reveal */
-.trong-hieu-halftone .fx-hidden,
-.trong-hieu-halftone .fx-show {
-  transition:
-    opacity .48s ease,
-    transform .48s cubic-bezier(.2,.8,.2,1);
-}
-
-.trong-hieu-halftone .fx-hidden {
-  opacity: 0;
-  transform: translateY(16px);
-}
-
-.trong-hieu-halftone .fx-show {
-  opacity: 1;
-  transform: none;
-}
-
-/* ======================================
-   TRÍCH DẪN NỔI BẬT
-   ====================================== */
-
-.trong-hieu-halftone > .chapter-pullquote {
-  position: relative;
-  box-sizing: border-box;
-  width: min(720px, calc(100% - 48px));
-  margin: 16px auto 22px;
-  padding:
-    clamp(20px, 4vw, 36px)
-    clamp(22px, 4vw, 36px);
-  border-left: 3px solid #FFE6A4;
-  background: rgba(0, 44, 100, .13);
-}
-
-.chapter-pullquote .pullquote-label {
-  color: #FFE6A4;
-  font-family: "Be Vietnam Pro", Arial, sans-serif;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: .09em;
-  text-transform: uppercase;
-  margin-bottom: 14px;
-}
-
-.chapter-pullquote blockquote {
-  margin: 0;
-  color: #FFE6A4;
-  font-family: "Be Vietnam Pro", Arial, sans-serif;
-  font-size: clamp(22px, 2.35vw, 29px);
-  font-weight: 600;
-  line-height: 1.5;
-  text-align: left;
-  overflow-wrap: anywhere;
-}
-
-/* ======================================
-   NGÔI SAO HÒA TRỘN THEO PIXEL
-   ====================================== */
-
-.strong-cursor[data-mode="normal"] {
-  mix-blend-mode: difference !important;
-  pointer-events: none;
-}
-
-.strong-cursor[data-mode="normal"] .cursor-normal path {
-  fill: #FFFFFF !important;
-  transition: none;
-}
-
-/* ======================================
-   RESPONSIVE
-   ====================================== */
-
-@media (max-width: 900px) {
-  .reading-timeline .timeline-labels a {
-    font-size: 13px;
-    padding-inline: 4px;
-  }
-}
-
-@media (max-width: 700px) {
-  .reading-timeline {
-    height: 106px;
-  }
-
-  .reading-timeline .timeline-labels {
-    display: flex;
-    flex-wrap: nowrap;
-    align-items: stretch;
-    gap: 4px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    left: 12px;
-    right: 12px;
-    bottom: 27px;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-    scroll-behavior: smooth;
-    overscroll-behavior-x: contain;
-  }
-
-  .reading-timeline .timeline-labels::-webkit-scrollbar {
-    display: none;
-  }
-
-  .reading-timeline .timeline-labels a {
-    flex: 0 0 auto;
-    min-height: 44px;
-    padding: 8px 12px;
-    font-size: 13px;
-    white-space: nowrap;
-  }
-
-  .trong-hieu-halftone > .chapter-pullquote {
-    margin-block: 8px 12px;
-  }
-
-  .chapter-pullquote blockquote {
-    font-size: 21px;
-    line-height: 1.48;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .reading-timeline .timeline-labels {
-    scroll-behavior: auto;
-  }
-
-  .trong-hieu-halftone .fx-hidden,
-  .trong-hieu-halftone .fx-show {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-}
-</style>
+  <link rel="stylesheet" href="globals.css">
+  <link rel="stylesheet" href="styleguide.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
@@ -285,9 +30,11 @@
 </h1>
 
 <!-- ẢNH BÌA -->
-<img class="img"
-     src="images/Artboard 1 copy 7.png"
-     alt="Ảnh bìa Emagazine (S)TRONG Trọng Hiếu – 35 Questions">
+<img
+  class="img"
+  src="images/Artboard 1 copy 7.png"
+  alt="Ảnh bìa Emagazine (S)TRONG Trọng Hiếu"
+/>
 
 <p class="p">
 Rời xa ánh đèn sân khấu và mấy bản hit sôi động, (S)TRONG ngồi xuống chiếc ghế nóng với đúng tinh thần: có sao nói vậy, cực kỳ thẳng thắn và không thiếu những pha trả lời huých nhẹ vào sự hài hước. Bạn sẽ được nghe anh "tự thú" đủ chuyện: từ việc hồi nhỏ tự ti vì chiếc "mũi củ tỏi" di truyền từ bố, tình trạng biến thành con người khó tính nhất hành tinh mỗi khi thiếu ngủ, ước mơ kiếp sau làm... người ngoài hành tinh, cho đến bài học xương máu đằng sau hai câu châm ngôn giúp anh sống sót qua mọi drama đời thường.
@@ -295,7 +42,7 @@ Rời xa ánh đèn sân khấu và mấy bản hit sôi động, (S)TRONG ngồ
 Không màu mè, không chiêu trò, (S)TRONG mang đến một cuộc trò chuyện chân thành, hài hước nhưng cũng đong đầy những khoảng lặng sâu sắc về tình cảm gia đình.
 </p>
 
-<!-- VIDEO -->
+<!-- VIDEO PHỎNG VẤN -->
 <div class="video-section">
   <div class="video-frame">
     <iframe
@@ -308,9 +55,11 @@ Không màu mè, không chiêu trò, (S)TRONG mang đến một cuộc trò chuy
   </div>
 </div>
 
-<!-- ==================================
-     CHƯƠNG 1 — HẠNH PHÚC
-     ================================== -->
+
+<!-- ==========================================
+     CHƯƠNG 1
+     Ý NIỆM VỀ HẠNH PHÚC VÀ CUỘC SỐNG
+     ========================================== -->
 
 <h2 class="sr-only">
   Ý niệm về hạnh phúc và cuộc sống
@@ -322,6 +71,7 @@ Không màu mè, không chiêu trò, (S)TRONG mang đến một cuộc trò chuy
      alt=""
      aria-hidden="true">
 
+<!-- CÂU 1 -->
 <div class="frame">
   <img class="artboard" src="images/Artboard 2.png" alt="">
   <p class="div">Ý niệm của bạn về một hạnh phúc hoàn hảo là gì?</p>
@@ -333,6 +83,7 @@ Với (S)trong, hạnh phúc thực sự hiện diện khi ta học cách từ b
 Trước đây, mình luôn chạy theo những thứ mà người ta nói là hạnh phúc: phải thành công trong âm nhạc, phải có hit, phải đẹp trai... Nhưng qua thời gian, qua nhiều trải nghiệm, (S)trong nhận ra không chỉ những thứ đó mới làm mình hạnh phúc, mà hạnh phúc thật sự nằm ở trong tim, nằm ở trong chính cái tâm của mình.
 </p>
 
+<!-- CÂU 2 -->
 <div class="frame">
   <img class="artboard" src="images/Artboard 2.png" alt="">
   <p class="div">Nỗi sợ hãi lớn nhất của bạn là gì?</p>
@@ -348,6 +99,7 @@ Nhưng nếu hỏi (S)TRONG về sự sợ hãi, thì (S)TRONG sợ nhất là v
 Điều (S)TRONG học được qua biến cố đó là: cuộc sống của mình vẫn sẽ tiếp tục chứ không dừng lại ở đó, và mình phải học cách đối diện, xử lý nỗi buồn cũng như nỗi sợ của chính mình. (S)TRONG chắc chắn không muốn sống mấy chục năm tiếp theo với nỗi buồn hay năng lượng tiêu cực. Vì thế, mình sẽ luôn tìm cách để trái tim mình được chữa lành.
 </p>
 
+<!-- CÂU 3 -->
 <div class="frame">
   <img class="artboard" src="images/Artboard 2.png" alt="">
   <p class="div">Bạn tự ti hoặc không thích đặc điểm nào nhất ở bản thân?</p>
@@ -366,14 +118,19 @@ Thầy giáo vào lớp luôn nhớ đến mình vì mình là người Châu Á
 </p>
 
 <figure class="chapter-pullquote" aria-hidden="true">
-  <figcaption class="pullquote-label">01 / Trích dẫn</figcaption>
+  <figcaption class="pullquote-label">
+    01 / TRÍCH DẪN
+  </figcaption>
   <blockquote>
     “Những điều mình từng tự ti, mình hoàn toàn có thể chuyển nó thành sự tự tin.”
   </blockquote>
 </figure>
 
-<img class="img" src="images/Artboard 1 copy.png" alt="Hình minh họa và trích dẫn">
+<img class="img"
+     src="images/Artboard 1 copy.png"
+     alt="Hình minh họa và trích dẫn">
 
+<!-- CÂU 4 -->
 <div class="frame">
   <img class="artboard" src="images/Artboard 2.png" alt="">
   <p class="div">Bạn ghét đặc điểm nào nhất ở người khác?</p>
@@ -387,6 +144,7 @@ Mình không thể dạy dỗ hay thay đổi họ, và thật sự mình cũng 
 Mọi thứ thật ra chẳng có gì nặng nề. Mình không cần phải lên mặt dạy bảo, thay đổi hay trách mắng ai cả - trừ khi họ chủ động tìm đến và hỏi: "(S)TRONG ơi, cậu thấy cách tôi đối xử với mọi người như thế nào?". Lúc đó, mình sẽ rất thẳng thắn chia sẻ rằng cách cư xử đó chưa ok. Còn nếu người ta không hỏi, thì đó là cuộc sống và sự lựa chọn của họ.
 </p>
 
+<!-- CÂU 5 -->
 <div class="frame">
   <img class="artboard" src="images/Artboard 2.png" alt="">
   <p class="div">Người đang còn sống nào mà bạn ngưỡng mộ nhất?</p>
@@ -400,6 +158,7 @@ Cậu ấy luôn truyền cảm hứng và nhắc nhở (S)TRONG rằng: chỉ c
 Nhìn lại những tranh luận gần đây, (S)TRONG thấy giọng hát và bản thân bài hát vẫn là những giá trị trường tồn nhất. Bỏ qua mọi chiêu trò, chính nội tại và giọng hát của người nghệ sĩ mới là điều tạo nên sự khác biệt.
 </p>
 
+<!-- CÂU 6 -->
 <div class="frame">
   <img class="artboard" src="images/Artboard 2.png" alt="">
   <p class="div">Hoang phí lớn nhất của bạn là gì? (Về tiền bạc, thời gian hoặc tình cảm)</p>
@@ -413,8 +172,11 @@ Nhiều khi mình chỉ định lên xem tin nhắn, cập nhật thông tin ho�
 Thường thì phải trôi qua ba, bốn tiếng, đến khi cảm thấy thật sự chán rồi mình mới buông điện thoại xuống đúng không? Rõ ràng là rất khó. (S)TRONG nghĩ điều này phụ thuộc hoàn toàn vào lý trí của mình: mình phải thực sự nghiêm túc, kỷ luật và rèn luyện ý chí đó mỗi ngày.
 </p>
 
-<img class="img" src="images/Artboard 1 copy 2.png" alt="Hình minh họa và trích dẫn">
+<img class="img"
+     src="images/Artboard 1 copy 2.png"
+     alt="Hình minh họa và trích dẫn">
 
+<!-- CÂU 7 -->
 <div class="frame">
   <img class="artboard" src="images/Artboard 2.png" alt="">
   <p class="div">Tình trạng tâm trí hiện tại của bạn như thế nào?</p>
@@ -428,6 +190,7 @@ Nhưng rồi mình lại nghĩ, đó dường như là một phần thuộc về
 Hiện tại, (S)TRONG đang ở trong giai đoạn thăng hoa sau khi đã bước qua khoảng thời gian khó khăn ấy. Sắp tới, mình sẽ ra mắt bài hát mới mang tên "Anh vẫn yêu mỗi em đến giây cuối cùng". Để chuẩn bị cho lần ra mắt này, (S)TRONG cần rất nhiều sự sáng tạo, năng lượng tích cực cùng một tâm hồn tỉnh táo, tươi sáng để có thể trọn vẹn tận hưởng tác phẩm này cùng với tất cả mọi người.
 </p>
 
+<!-- CÂU 8 -->
 <div class="frame">
   <img class="artboard" src="images/Artboard 2.png" alt="">
   <p class="div">Bạn nghĩ phẩm chất nào bị đánh giá thấp (bị coi nhẹ) nhất trong xã hội?</p>
@@ -437,6 +200,7 @@ Hiện tại, (S)TRONG đang ở trong giai đoạn thăng hoa sau khi đã bư�
 Điều này thì thật sự (S)TRONG không muốn chia sẻ. Tại vì (S)TRONG nghĩ đó là câu chuyện của xã hội, mà nơi nào cũng có cái hay của nó. Xã hội nào cũng có những khó khăn và cả những điều hay ho riêng.
 </p>
 
+<!-- CÂU 9 -->
 <div class="frame">
   <img class="artboard" src="images/Artboard 2.png" alt="">
   <p class="div">Trong những trường hợp nào thì bạn sẽ nói dối?</p>
@@ -450,9 +214,11 @@ Tuy nhiên, cũng có lúc (S)TRONG nói dối - đó là khi mình muốn tạo
 Mọi người thì thường bảo họ đọc được nét mặt của (S)TRONG như một cuốn sách mở. Thật sự mình không giấu được cũng không biết diễn, nhưng mình nghĩ bản thân cũng không tệ đến thế đâu. Những lúc không nói sự thật, mình cũng có 'poker face' (gương mặt lạnh) đấy chứ!
 </p>
 
-<!-- ==================================
-     CHƯƠNG 2 — CON NGƯỜI
-     ================================== -->
+
+<!-- ==========================================
+     CHƯƠNG 2
+     CON NGƯỜI VÀ CÁC MỐI QUAN HỆ
+     ========================================== -->
 
 <h2 class="sr-only">
   Con người và các mối quan hệ
@@ -464,6 +230,7 @@ Mọi người thì thường bảo họ đọc được nét mặt của (S)TRO
      alt=""
      aria-hidden="true">
 
+<!-- CÂU 10 -->
 <div class="frame">
   <img class="artboard" src="images/Artboard 2.png" alt="">
   <p class="div">Bạn không thích điều gì nhất về ngoại hình của mình?</p>
@@ -475,6 +242,7 @@ Trước đây thì có nhiều, còn bây giờ thì không.
 Bởi vì mình rất trân trọng cơ thể này, trân trọng việc mình được là (S)TRONG Trọng Hiếu. Mình không muốn bất công với bất kỳ phần nào trên cơ thể mình cả. Tất cả những gì thuộc về cơ thể này đang giúp mình được nhảy, được hát và được sống vui vẻ mỗi ngày. Thế nên, mình không còn bất kỳ điều gì không thích ở bản thân nữa.
 </p>
 
+<!-- CÂU 11 -->
 <div class="frame">
   <img class="artboard" src="images/Artboard 2.png" alt="">
   <p class="div">Kiểu người đang còn sống nào mà bạn ghét nhất?</p>
@@ -488,8 +256,11 @@ Nhờ sinh ra, lớn lên ở Đức và sống 11 năm tại Việt Nam, (S)TRO
 Hơn nữa, nếu mình ghét ai đó thì người mệt mỏi nhất lại chính là bản thân mình. Vì qua thời gian, chính mình phải gánh vác sự bực bội và hằn học đó trong người. (S)TRONG không muốn điều đó. Mình muốn cảm thấy nhẹ nhàng, tươi sáng và tích cực với cuộc sống. Sự thù ghét vốn không nằm trong danh sách của mình, và thực sự mình cũng không có thời gian cho nó.
 </p>
 
-<img class="img" src="images/Artboard 1 copy 3.png" alt="Hình minh họa và trích dẫn">
+<img class="img"
+     src="images/Artboard 1 copy 3.png"
+     alt="Hình minh họa và trích dẫn">
 
+<!-- CÂU 12 -->
 <div class="frame">
   <img class="artboard" src="images/Artboard 2.png" alt="">
   <p class="div">Từ ngữ hoặc cụm từ nào mà bạn hay dùng nhất một cách vô thức?</p>
@@ -499,6 +270,7 @@ Hơn nữa, nếu mình ghét ai đó thì người mệt mỏi nhất lại ch�
 Tiếng Việt là "Kinh khủng khiếp". Còn tiếng Anh là "Oh, Damn."
 </p>
 
+<!-- CÂU 13 -->
 <div class="frame">
   <img class="artboard" src="images/Artboard 2.png" alt="">
   <p class="div">Điều gì hoặc ai là tình yêu lớn nhất trong cuộc đời bạn?</p>
@@ -510,6 +282,7 @@ Tình yêu lớn nhất của (S)TRONG chắc chắn là dành cho bố mẹ. M�
 Và một người nữa mà (S)TRONG cực kỳ yêu thương, đó là bố. Con biết bố vẫn đang lắng nghe con, đúng không? Lần vừa rồi khi đi quay MV, trước khi đi, bố đã gửi tín hiệu cho con. Mỗi lần nhìn thấy hình trái tim - dù là giọt nước trên sàn, vết hằn trên cây, hay một củ khoai tây có hình trái tim - con đều biết đó là tình yêu bố gửi gắm đến con. Con cảm nhận được hết và cảm ơn bố rất nhiều. Con yêu và nhớ bố mỗi ngày. Con mong bố ở nơi đó luôn vui vẻ, cười thật nhiều và hạnh phúc bên cạnh ông bà.
 </p>
 
+<!-- CÂU 14 -->
 <div class="frame">
   <img class="artboard" src="images/Artboard 2.png" alt="">
   <p class="div">Bạn đã từng hạnh phúc nhất khi nào và ở đâu?</p>
@@ -522,14 +295,19 @@ Mới đây, (S)TRONG có dịp về Đức để họp lớp sau 15 năm. Mọi
 </p>
 
 <figure class="chapter-pullquote" aria-hidden="true">
-  <figcaption class="pullquote-label">02 / Trích dẫn</figcaption>
+  <figcaption class="pullquote-label">
+    02 / TRÍCH DẪN
+  </figcaption>
   <blockquote>
     “Những khoảnh khắc ở bên mẹ chính là lúc (S)TRONG cảm thấy hạnh phúc nhất.”
   </blockquote>
 </figure>
 
-<img class="img" src="images/Artboard 1 copy 4.png" alt="Hình minh họa và trích dẫn">
+<img class="img"
+     src="images/Artboard 1 copy 4.png"
+     alt="Hình minh họa và trích dẫn">
 
+<!-- CÂU 15 -->
 <div class="frame">
   <img class="artboard" src="images/Artboard 2.png" alt="">
   <p class="div">Bạn muốn sở hữu tài năng thiên bẩm nào nhất?</p>
@@ -539,6 +317,7 @@ Mới đây, (S)TRONG có dịp về Đức để họp lớp sau 15 năm. Mọi
 Sáng tác lời bài hát bằng tiếng Việt.
 </p>
 
+<!-- CÂU 16 -->
 <div class="frame">
   <img class="artboard" src="images/Artboard 2.png" alt="">
   <p class="div">Nếu có thể thay đổi một điều duy nhất ở bản thân, bạn sẽ thay đổi điều gì?</p>
@@ -552,6 +331,7 @@ Hồi xưa mẹ (S)TRONG cứ hay trêu, ở miền Bắc có câu gọi là 'm�
 Bố của (S)TRONG cũng có chiếc mũi củ tỏi như thế, và mình thì giống bố. Cho nên mũi mình nhìn có hơi 'củ tỏi' một chút, nhưng mà thôi... anyway, mình thấy thế cũng không sao!
 </p>
 
+<!-- CÂU 17 -->
 <div class="frame">
   <img class="artboard" src="images/Artboard 2.png" alt="">
   <p class="div">Bạn coi thành tựu lớn nhất trong đời mình là gì?</p>
@@ -563,9 +343,11 @@ Nếu nói về một thành tựu mà (S)TRONG tự hào nhất, thì đó là 
 Mỗi buổi sáng thức dậy, mình được hát, được nhảy, được gặp gỡ mọi người, quay MV và hiện thực hóa những hình dung, mong muốn của bản thân trong âm nhạc. (S)TRONG biết ngoài kia có rất nhiều người không có cơ hội được sống với ước mơ, nên mình cảm thấy cực kỳ may mắn khi được cháy hết mình với đam mê và nghệ thuật. Bởi vì đối với (S)TRONG, nghệ thuật và tình yêu chính là hai điều đẹp đẽ nhất trên thế giới này.
 </p>
 
-<!-- ==================================
-     CHƯƠNG 3 — LÝ TƯỞNG
-     ================================== -->
+
+<!-- ==========================================
+     CHƯƠNG 3
+     LÝ TƯỞNG, NGHỆ THUẬT VÀ LỊCH SỬ
+     ========================================== -->
 
 <h2 class="sr-only">
   Lý tưởng, nghệ thuật và lịch sử
@@ -577,6 +359,7 @@ Mỗi buổi sáng thức dậy, mình được hát, được nhảy, được 
      alt=""
      aria-hidden="true">
 
+<!-- CÂU 18 -->
 <div class="frame">
   <img class="artboard" src="images/Artboard 2.png" alt="">
   <p class="div">Nếu chết đi và được tái sinh thành một người hoặc một vật, bạn muốn trở thành ai/cái gì?</p>
@@ -588,6 +371,7 @@ Mỗi buổi sáng thức dậy, mình được hát, được nhảy, được 
 Bởi vì mình thấy vũ trụ này quá rộng lớn, quá kỳ diệu. (S)TRONG tin là có vô vàn điều tuyệt vời vượt xa khỏi tầm trí tưởng tượng của con người, và mình thực sự rất muốn được khám phá, trải nghiệm những điều mới mẻ đó.
 </p>
 
+<!-- CÂU 19 -->
 <div class="frame">
   <img class="artboard" src="images/Artboard 2.png" alt="">
   <p class="div">Nơi chốn nào bạn muốn được sống nhất?</p>
@@ -601,6 +385,7 @@ Khi tìm hiểu, (S)TRONG mới nhận ra tính cách của người Hà Lan r�
 Cách giao tiếp của người Hà Lan rất cởi mở, vui vẻ, chân thành và luôn chú trọng việc kết nối con người với nhau. Đó cũng chính là lý do (S)TRONG yêu thích nơi này - bởi vì (S)TRONG là người luôn muốn gắn kết, muốn kết nối từ trái tim đến trái tim và khao khát mang lại niềm vui, hạnh phúc cho tất cả mọi người.
 </p>
 
+<!-- CÂU 20 -->
 <div class="frame">
   <img class="artboard" src="images/Artboard 2.png" alt="">
   <p class="div">Món đồ nào là báu vật/vật sở hữu quý giá nhất của bạn?</p>
@@ -614,8 +399,11 @@ Thật sự đối với (S)TRONG, mình không sở hữu một vật dụng n�
 Tinh thần này cũng chính là cảm xúc chủ đạo trong bài hát mới của (S)TRONG - 'Anh vẫn yêu mỗi em đến giây cuối cùng'. Đó là một khoảng không gian đầy hoài niệm. Có thể khi nhìn lại những gì đã qua, chúng ta thấy tiếc nuối hay phảng phất nỗi buồn. Nhưng đọng lại sau cùng, cả bài hát lẫn bản thân (S)trong đều muốn hướng tới sự trân trọng và biết ơn sâu sắc vì những khoảnh khắc đẹp đẽ mà ta từng trao cho nhau.
 </p>
 
-<img class="img" src="images/Artboard 4 copy 2.png" alt="Hình minh họa và trích dẫn">
+<img class="img"
+     src="images/Artboard 4 copy 2.png"
+     alt="Hình minh họa và trích dẫn">
 
+<!-- CÂU 21 -->
 <div class="frame">
   <img class="artboard" src="images/Artboard 2.png" alt="">
   <p class="div">Bạn nghĩ đâu là tầng sâu nhất của sự khốn cùng, đau khổ?</p>
@@ -631,6 +419,7 @@ Tinh thần này cũng chính là cảm xúc chủ đạo trong bài hát mới 
 Bởi vì nếu mình trì hoãn và để cảm giác đó kéo dài, một ngày nào đó nó sẽ khiến mình hoàn toàn đánh mất chính mình mà không hay biết.
 </p>
 
+<!-- CÂU 22 -->
 <div class="frame">
   <img class="artboard" src="images/Artboard 2.png" alt="">
   <p class="div">Công việc hoặc nghề nghiệp yêu thích của bạn là gì?</p>
@@ -642,8 +431,11 @@ Nếu không làm ca sĩ, tôi sẽ làm gì nhỉ? Có lẽ tôi vẫn sẽ ch�
 (S)TRONG nghĩ mình sẽ gắn bó với những công việc có thể giúp đỡ mọi người, mang lại cho họ niềm vui, sự thoải mái và tiếp thêm năng lượng tích cực cho cuộc sống của họ.
 </p>
 
-<img class="img" src="images/Artboard 1.png" alt="Hình minh họa và trích dẫn">
+<img class="img"
+     src="images/Artboard 1.png"
+     alt="Hình minh họa và trích dẫn">
 
+<!-- CÂU 23 -->
 <div class="frame">
   <img class="artboard" src="images/Artboard 2.png" alt="">
   <p class="div">Đặc điểm tính cách nổi bật nhất của bạn là gì?</p>
@@ -663,8 +455,11 @@ Người ta thường bảo đàn ông là phải cứng rắn, phải mạnh m�
 Tương tự như việc mọi người hay gán ghép: 'Bạn là phụ nữ thì phải dịu dàng, phải thế này thế kia'. Nhưng thực ra, mỗi người trong chúng ta đều có một bản sắc, một tính cách và một cốt lõi riêng. Điều quan trọng là chúng ta đừng bao giờ quên đi bản ngã của mình. Mình cần phải biết rõ mình là ai và những giá trị thực sự mà mình mang trong người là gì.
 </p>
 
-<img class="img" src="images/Artboard 6.png" alt="Hình minh họa và trích dẫn">
+<img class="img"
+     src="images/Artboard 6.png"
+     alt="Hình minh họa và trích dẫn">
 
+<!-- CÂU 24 -->
 <div class="frame">
   <img class="artboard" src="images/Artboard 2.png" alt="">
   <p class="div">Bạn đánh giá cao điều gì nhất ở những người bạn của mình?</p>
@@ -678,6 +473,7 @@ Nhưng điều làm (S)TRONG cảm phục nhất ở những người bạn củ
 (S)TRONG chắc chắn chọn chất lượng hơn số lượng. Tuy bản thân khá cởi mở nên có nhiều mối quan hệ quen biết, nhưng những người thật sự thân thiết thì chỉ đếm trên đầu ngón tay.
 </p>
 
+<!-- CÂU 25 -->
 <div class="frame">
   <img class="artboard" src="images/Artboard 2.png" alt="">
   <p class="div">Những nhà văn/tác giả yêu thích của bạn là ai?</p>
@@ -687,6 +483,7 @@ Nhưng điều làm (S)TRONG cảm phục nhất ở những người bạn củ
 Tác giả của Hoàng Tử Bé - Antoine de Saint-Exupéry.
 </p>
 
+<!-- CÂU 26 -->
 <div class="frame">
   <img class="artboard" src="images/Artboard 2.png" alt="">
   <p class="div">Ai là nhân vật hư cấu (trong sách truyện, phim ảnh) là anh hùng trong lòng bạn?</p>
@@ -700,8 +497,11 @@ Nhân vật hư cấu hay người anh hùng trong lòng (S)TRONG chính là Ho�
 Cho nên, hãy sống hết mình với tất cả trái tim! Hãy yêu thương hết mức, ca hát và nhảy múa bằng tất cả đam mê, trao đi tình yêu chân thành và chơi hết mình cho đến tận phút cuối cùng.
 </p>
 
-<img class="img" src="images/Artboard 4 copyy.png" alt="Hình minh họa và trích dẫn">
+<img class="img"
+     src="images/Artboard 4 copyy.png"
+     alt="Hình minh họa và trích dẫn">
 
+<!-- CÂU 27 -->
 <div class="frame">
   <img class="artboard" src="images/Artboard 2.png" alt="">
   <p class="div">Bạn đồng cảm/thấy mình giống với nhân vật lịch sử nào nhất?</p>
@@ -713,6 +513,7 @@ Thật sự nếu hỏi về nhân vật lịch sử thì (S)TRONG không biết
 Bạn có thấy những nhân vật chính như Naruto hay Luffy đều có tính cách rất giống nhau không? Họ cực kỳ khiêm tốn, kiên cường, luôn vui vẻ, cởi mở và thích trêu đùa. Nhưng khi nguy hiểm xảy ra, họ sẵn sàng đứng ra bảo vệ bạn bè, gia đình và kiên quyết chiến đấu đến cùng. (S)TRONG cảm thấy mình có sự đồng điệu rất lớn với tinh thần đó.
 </p>
 
+<!-- CÂU 28 -->
 <div class="frame">
   <img class="artboard" src="images/Artboard 2.png" alt="">
   <p class="div">Những anh hùng ngoài đời thực của bạn là ai?</p>
@@ -733,15 +534,19 @@ Mẹ chính là người anh hùng mang năng lượng phi thường trong lòng
 </p>
 
 <figure class="chapter-pullquote" aria-hidden="true">
-  <figcaption class="pullquote-label">03 / Trích dẫn</figcaption>
+  <figcaption class="pullquote-label">
+    03 / TRÍCH DẪN
+  </figcaption>
   <blockquote>
     “Mẹ chính là người anh hùng mang năng lượng phi thường trong lòng (S)TRONG.”
   </blockquote>
 </figure>
 
-<!-- ==================================
-     CHƯƠNG 4 — BAO DUNG
-     ================================== -->
+
+<!-- ==========================================
+     CHƯƠNG 4
+     GÓC NHÌN VỀ CÁI CHẾT VÀ SỰ BAO DUNG
+     ========================================== -->
 
 <h2 class="sr-only">
   Góc nhìn về cái chết và sự bao dung
@@ -753,6 +558,7 @@ Mẹ chính là người anh hùng mang năng lượng phi thường trong lòng
      alt=""
      aria-hidden="true">
 
+<!-- CÂU 29 -->
 <div class="frame">
   <img class="artboard" src="images/Artboard 2.png" alt="">
   <p class="div">Tên gọi nào bạn thích nhất?</p>
@@ -766,6 +572,7 @@ Tên gọi này xuất phát từ 'cục pin'! Ngày nhỏ, (S)TRONG lúc nào c
 Mỗi khi nghe ai đó cất tiếng gọi 'Pin ơi!', (S)TRONG biết chắc chắn đó là tiếng gọi từ gia đình. Chỉ cần nghe thấy cái tên ấy thôi là mình lập tức cảm nhận được sự ấm áp và vòng tay yêu thương của nhà đang ở ngay bên cạnh.
 </p>
 
+<!-- CÂU 30 -->
 <div class="frame">
   <img class="artboard" src="images/Artboard 2.png" alt="">
   <p class="div">Bạn ghét điều gì nhất trên đời?</p>
@@ -779,6 +586,7 @@ Thật sự là (S)TRONG không có điều gì gọi là 'ghét' cả. Đối v
 Bản thân (S)TRONG rất sợ và không hề thích cảm giác khi mình rơi vào tình trạng thiếu ngủ hay mất ngủ chút nào.
 </p>
 
+<!-- CÂU 31 -->
 <div class="frame">
   <img class="artboard" src="images/Artboard 2.png" alt="">
   <p class="div">Nuối tiếc lớn nhất của bạn cho đến thời điểm này là gì?</p>
@@ -795,14 +603,19 @@ Nhưng (S)TRONG hiểu rằng, sự tiếc nuối cũng chính là một bài h�
 </p>
 
 <figure class="chapter-pullquote" aria-hidden="true">
-  <figcaption class="pullquote-label">04 / Trích dẫn</figcaption>
+  <figcaption class="pullquote-label">
+    04 / TRÍCH DẪN
+  </figcaption>
   <blockquote>
     “Nhưng (S)TRONG hiểu rằng, sự tiếc nuối cũng chính là một bài học đắt giá. Nó dạy cho mình cách biết trân trọng từng khoảnh khắc hiện tại, học cách yêu thương và trao đi trọn vẹn hơn khi người thân vẫn còn bên cạnh.”
   </blockquote>
 </figure>
 
-<img class="img" src="images/Artboard 5.png" alt="Hình minh họa và trích dẫn">
+<img class="img"
+     src="images/Artboard 5.png"
+     alt="Hình minh họa và trích dẫn">
 
+<!-- CÂU 32 -->
 <div class="frame">
   <img class="artboard" src="images/Artboard 2.png" alt="">
   <p class="div">Bạn muốn mình sẽ chết như thế nào?</p>
@@ -816,6 +629,7 @@ Nhưng nếu được lựa chọn khung cảnh cho giây phút chia biệt, (S)
 Cho đến tận giây phút cuối cùng của cuộc đời, (S)TRONG vẫn muốn được hòa mình trong âm nhạc, được nhảy múa và cảm nhận trọn vẹn tình yêu thương ấm áp từ tất cả những người mình trân quý.
 </p>
 
+<!-- CÂU 33 -->
 <div class="frame">
   <img class="artboard" src="images/Artboard 2.png" alt="">
   <p class="div">Phương châm sống (motto) của bạn là gì?</p>
@@ -824,13 +638,16 @@ Cho đến tận giây phút cuối cùng của cuộc đời, (S)TRONG vẫn mu
 <p class="p">
 (S)TRONG không có motto, nhưng mình có hai câu mantra luôn tự nhắc nhở bản thân trong mọi khoảnh khắc.
 <br><br>
-Mantra thứ nhất: 'Don't take it personally' (Đừng quy mọi thứ về bản thân) Mỗi khi ai đó nói hay làm điều gì khiến mình cảm thấy khó chịu, dễ quạu hay thấy bị chỉ trích, (S)TRONG lập tức nhủ lòng: Don't take it personally. (S)TRONG hiểu rằng người ta không hành xử như vậy để cố tình tấn công hay làm mình tổn thương. Họ làm hay nói điều đó đơn giản vì họ tin đó là điều họ cần làm, hoặc đó là cách để họ tự giải tỏa và chữa lành cho chính mình. Khi nhận ra góc nhìn của họ là vì chính họ chứ không phải để chống lại mình, (S)TRONG không còn thấy bực bội nữa mà đối diện bằng sự cảm thông.
+Mantra thứ nhất: 'Don't take it personally' (Đừng quy mọi thứ về bản thân). Mỗi khi ai đó nói hay làm điều gì khiến mình cảm thấy khó chịu, dễ quạu hay thấy bị chỉ trích, (S)TRONG lập tức nhủ lòng: Don't take it personally. (S)TRONG hiểu rằng người ta không hành xử như vậy để cố tình tấn công hay làm mình tổn thương. Họ làm hay nói điều đó đơn giản vì họ tin đó là điều họ cần làm, hoặc đó là cách để họ tự giải tỏa và chữa lành cho chính mình. Khi nhận ra góc nhìn của họ là vì chính họ chứ không phải để chống lại mình, (S)TRONG không còn thấy bực bội nữa mà đối diện bằng sự cảm thông.
 <br><br>
-Mantra thứ hai: 'It's all about YOU' (Tất cả đều vì bạn) Nếu mantra đầu tiên giúp (S)TRONG làm chủ cảm xúc cá nhân, thì mantra thứ hai này chính là cách mình trao đi sự kết nối. Khi trò chuyện hay ở cạnh bất kỳ ai, (S)TRONG luôn hướng sự chú ý trọn vẹn về đối phương - mong muốn họ cảm thấy thoải mái, được lắng nghe, cảm nhận được sự ấm áp và hạnh phúc. Mình không đặt cái 'tôi' của mình lên trước, mà trân trọng sự hiện diện của người đối diện.
+Mantra thứ hai: 'It's all about YOU' (Tất cả đều vì bạn). Nếu mantra đầu tiên giúp (S)TRONG làm chủ cảm xúc cá nhân, thì mantra thứ hai này chính là cách mình trao đi sự kết nối. Khi trò chuyện hay ở cạnh bất kỳ ai, (S)TRONG luôn hướng sự chú ý trọn vẹn về đối phương - mong muốn họ cảm thấy thoải mái, được lắng nghe, cảm nhận được sự ấm áp và hạnh phúc. Mình không đặt cái 'tôi' của mình lên trước, mà trân trọng sự hiện diện của người đối diện.
 </p>
 
-<img class="img" src="images/Artboard 4 copy 3.png" alt="Hình minh họa và trích dẫn">
+<img class="img"
+     src="images/Artboard 4 copy 3.png"
+     alt="Hình minh họa và trích dẫn">
 
+<!-- CÂU 34 -->
 <div class="frame">
   <img class="artboard" src="images/Artboard 2.png" alt="">
   <p class="div">Phẩm chất bạn quý trọng nhất ở một người đàn ông?</p>
@@ -844,6 +661,7 @@ Bản lĩnh ở đây là sự giữ lời hứa, là tinh thần kiên cường
 Đứng ra che chở, bảo vệ những người quan trọng và lấy niềm vui của người khác làm niềm hạnh phúc của chính mình - đối với (S)TRONG, đó mới chính là vẻ đẹp bản lĩnh và sự cao quý nhất ở một người đàn ông.
 </p>
 
+<!-- CÂU 35 -->
 <div class="frame">
   <img class="artboard" src="images/Artboard 2.png" alt="">
   <p class="div">Phẩm chất bạn quý trọng nhất ở một người phụ nữ?</p>
@@ -857,16 +675,17 @@ Nhưng ở chiều ngược lại, nếu người phụ nữ đã hết yêu, h�
 (S)TRONG luôn dành sự trân trọng sâu sắc cho sức mạnh tình yêu ở người phụ nữ. Dù là tình yêu dành cho bạn trai, người chồng, hay tình cảm thiêng liêng dành cho bố mẹ, con cái và bạn bè - một khi đã yêu thương, họ sẵn sàng trao đi trọn vẹn tất cả. Sự hy sinh và tình cảm bao la đó chính là điều quý giá và đẹp đẽ nhất ở họ.
 </p>
 
-<!-- ẢNH CUỐI TRANG -->
+<!-- ẢNH CUỐI CÙNG -->
 <img class="img"
      src="images/Artboard 7.png"
      alt="Hình kết thúc Emagazine">
 
 </main>
 
-<!-- ======================================
+
+<!-- ==========================================
      TIMELINE
-     ====================================== -->
+     ========================================== -->
 
 <nav class="reading-timeline"
      aria-label="Điều hướng và tiến độ đọc bài">
@@ -874,10 +693,7 @@ Nhưng ở chiều ngược lại, nếu người phụ nữ đã hết yêu, h�
   <span class="timeline-dot"></span>
 
   <div class="timeline-labels">
-
-    <a href="#intro" aria-label="Mở đầu bài phỏng vấn">
-      MỞ ĐẦU
-    </a>
+    <a href="#intro">MỞ ĐẦU</a>
 
     <a href="#chuong-1"
        aria-label="Chương 1: Ý niệm về hạnh phúc và cuộc sống">
@@ -898,7 +714,6 @@ Nhưng ở chiều ngược lại, nếu người phụ nữ đã hết yêu, h�
        aria-label="Chương 4: Góc nhìn về cái chết và sự bao dung">
       04 BAO DUNG
     </a>
-
   </div>
 
   <div class="timeline-track">
@@ -916,9 +731,10 @@ Nhưng ở chiều ngược lại, nếu người phụ nữ đã hết yêu, h�
 
 </nav>
 
-<!-- ======================================
+
+<!-- ==========================================
      JAVASCRIPT
-     ====================================== -->
+     ========================================== -->
 
 <script>
 document.addEventListener("DOMContentLoaded", () => {
@@ -949,9 +765,10 @@ document.addEventListener("DOMContentLoaded", () => {
     )
   ];
 
-  /* ==================================
+
+  /* ======================================
      1. TIMELINE
-     ================================== */
+     ====================================== */
 
   let timelineFrame = 0;
   let previousActive = -1;
@@ -984,7 +801,7 @@ document.addEventListener("DOMContentLoaded", () => {
           0,
           Math.min(
             absoluteTop -
-            window.innerHeight * 0.2,
+            window.innerHeight * .2,
             maxScroll
           )
         );
@@ -1107,10 +924,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (timelineFrame) return;
 
     timelineFrame = requestAnimationFrame(() => {
-
       timelineFrame = 0;
       updateTimeline();
-
     });
 
   }
@@ -1133,9 +948,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   updateTimeline();
 
-  /* ==================================
+
+  /* ======================================
      2. SCROLL REVEAL
-     ================================== */
+     ====================================== */
 
   const visualElements = [
     ...article.children
@@ -1214,9 +1030,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   }
 
-  /* ==================================
+
+  /* ======================================
      3. LIGHTBOX
-     ================================== */
+     ====================================== */
 
   const lightbox =
     document.createElement("div");
@@ -1248,9 +1065,7 @@ document.addEventListener("DOMContentLoaded", () => {
     <img alt="Ảnh phóng lớn">
   `;
 
-  document.body.appendChild(
-    lightbox
-  );
+  document.body.appendChild(lightbox);
 
   const largeImage =
     lightbox.querySelector("img");
@@ -1387,9 +1202,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   );
 
-  /* ==================================
+
+  /* ======================================
      4. CUSTOM CURSOR
-     ================================== */
+     ====================================== */
 
   if (
     window.matchMedia(
@@ -1401,7 +1217,6 @@ document.addEventListener("DOMContentLoaded", () => {
       document.createElement("div");
 
     cursor.className = "strong-cursor";
-
     cursor.dataset.mode = "normal";
 
     cursor.setAttribute(
@@ -1409,13 +1224,21 @@ document.addEventListener("DOMContentLoaded", () => {
       "true"
     );
 
+    /*
+      KÍCH THƯỚC MỚI = 2/3 KÍCH THƯỚC CŨ
+
+      Normal:  32px -> 21.33px
+      Explore: 52px -> 34.67px
+      Reveal:  58px -> 38.67px
+    */
+
     cursor.innerHTML = `
 
       <!-- NORMAL -->
       <svg
         class="cursor-icon cursor-normal"
-        width="32"
-        height="32"
+        width="21.33"
+        height="21.33"
         viewBox="-16 -16 32 32"
       >
         <path
@@ -1427,8 +1250,8 @@ document.addEventListener("DOMContentLoaded", () => {
       <!-- EXPLORE -->
       <svg
         class="cursor-icon cursor-explore"
-        width="52"
-        height="52"
+        width="34.67"
+        height="34.67"
         viewBox="-26 -26 52 52"
       >
         <circle
@@ -1447,8 +1270,8 @@ document.addEventListener("DOMContentLoaded", () => {
       <!-- REVEAL -->
       <svg
         class="cursor-icon cursor-reveal"
-        width="58"
-        height="58"
+        width="38.67"
+        height="38.67"
         viewBox="-29 -29 58 58"
       >
         <circle
@@ -1472,9 +1295,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     `;
 
-    document.body.appendChild(
-      cursor
-    );
+    document.body.appendChild(cursor);
 
     document.documentElement.classList.add(
       "strong-cursor-on"
@@ -1484,56 +1305,84 @@ document.addEventListener("DOMContentLoaded", () => {
     let y = -100;
     let cursorFrame = 0;
 
+    /*
+      TRẠNG THÁI CON TRỎ:
+
+      - Ảnh bìa: Normal
+      - Đoạn phỏng vấn: chữ I
+      - Câu hỏi: chữ I
+      - Trích dẫn: chữ I
+      - Ảnh minh họa khác: Explore
+      - Nút / link: Reveal
+      - Tiêu đề chương: Normal
+    */
+
     function updateCursorMode(target) {
 
       if (!(target instanceof Element)) {
         return;
       }
 
-      if (
-        target.closest(
-          'iframe, input, textarea, select, [contenteditable="true"]'
-        )
-      ) {
+      const isReadingText = target.closest(
+        ".trong-hieu-halftone > p.p, " +
+        ".trong-hieu-halftone > p.tr-l-i, " +
+        ".trong-hieu-halftone > p.text-wrapper, " +
+        ".trong-hieu-halftone .frame .div, " +
+        ".trong-hieu-halftone .chapter-pullquote blockquote, " +
+        ".trong-hieu-halftone .chapter-pullquote figcaption"
+      );
 
-        cursor.classList.add(
-          "is-suspended"
-        );
+      const isNativeControl = target.closest(
+        'iframe, input, textarea, select, [contenteditable="true"]'
+      );
 
+      /*
+        Khi rê lên chữ:
+        Ẩn ngôi sao để con trỏ chữ I mặc định
+        hiện ra theo CSS.
+      */
+      if (isReadingText || isNativeControl) {
+        cursor.classList.add("is-suspended");
         return;
       }
 
-      cursor.classList.remove(
-        "is-suspended"
-      );
+      cursor.classList.remove("is-suspended");
 
       let mode = "normal";
 
-      if (
-        target.closest(
-          ".trong-hieu-halftone > img.tieu-de"
-        )
-      ) {
+      /* Ảnh bìa giữ ngôi sao */
+      const coverImage = article.querySelector(
+        "img.img"
+      );
+
+      if (target === coverImage) {
 
         mode = "normal";
 
       }
 
-      else if (
-        target.closest(
-          ".trong-hieu-halftone > img.img"
-        )
-      ) {
+      /* Tiêu đề chương */
+      else if (target.closest(
+        ".trong-hieu-halftone > img.tieu-de"
+      )) {
+
+        mode = "normal";
+
+      }
+
+      /* Ảnh minh họa khác: Explore */
+      else if (target.closest(
+        ".trong-hieu-halftone > img.img"
+      )) {
 
         mode = "explore";
 
       }
 
-      else if (
-        target.closest(
-          'a, button, [role="button"]'
-        )
-      ) {
+      /* Link hoặc nút: Reveal */
+      else if (target.closest(
+        'a, button, [role="button"]'
+      )) {
 
         mode = "reveal";
 
@@ -1543,6 +1392,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
+    /* Di chuyển theo chuột */
     document.addEventListener(
       "pointermove",
       event => {
@@ -1578,6 +1428,7 @@ document.addEventListener("DOMContentLoaded", () => {
       { passive: true }
     );
 
+    /* Đổi trạng thái khi rê qua phần tử */
     document.addEventListener(
       "pointerover",
       event => {
@@ -1589,6 +1440,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     );
 
+    /* Khi nhấn chuột */
     document.addEventListener(
       "pointerdown",
       () => {
@@ -1611,6 +1463,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     );
 
+    /* Khi chuột rời trang */
     document.addEventListener(
       "pointerout",
       event => {
@@ -1636,22 +1489,31 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     );
 
+    /* Không che thao tác trên video YouTube */
     document.querySelectorAll(
       "iframe"
     ).forEach(frame => {
 
       frame.addEventListener(
         "pointerenter",
-        () => cursor.classList.add(
-          "is-suspended"
-        )
+        () => {
+
+          cursor.classList.add(
+            "is-suspended"
+          );
+
+        }
       );
 
       frame.addEventListener(
         "pointerleave",
-        () => cursor.classList.remove(
-          "is-suspended"
-        )
+        () => {
+
+          cursor.classList.remove(
+            "is-suspended"
+          );
+
+        }
       );
 
     });
