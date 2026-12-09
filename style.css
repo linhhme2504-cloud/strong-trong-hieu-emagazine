@@ -660,19 +660,20 @@ body.lightbox-open {
 
 
 
-/* NORMAL: vàng trên nền xanh */
+
+/* CON TRỎ NORMAL HÒA TRỘN THEO TỪNG PIXEL */
+
 .strong-cursor[data-mode="normal"] {
-  mix-blend-mode: normal !important;
+  mix-blend-mode: difference !important;
+  isolation: auto;
+  pointer-events: none;
 }
 
-.strong-cursor[data-mode="normal"] .cursor-normal path {
-  fill: #F6D88E;
-  transition: fill 0.12s ease;
-}
-
-/* NORMAL: xanh khi đi vào vùng vàng */
-.strong-cursor[data-mode="normal"].on-yellow
+/* Ngôi sao trắng là màu nguồn để đảo màu nền */
+.strong-cursor[data-mode="normal"]
 .cursor-normal path {
-  fill: #0260AF;
+  fill: #FFFFFF !important;
+  transition: none;
 }
+
 
