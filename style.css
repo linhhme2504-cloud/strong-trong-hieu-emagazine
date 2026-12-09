@@ -196,7 +196,9 @@ html {
   transform: none;
 }
 
-/*  06. TIMELINE*/
+/* =======================================
+   06. TIMELINE
+   ======================================= */
 
 .reading-timeline {
   --progress: 0%;
@@ -217,7 +219,7 @@ html {
   );
 }
 
-/* Giữ nhãn nhỏ, cùng vị trí ban đầu */
+/* Giữ tên chương nhỏ và đúng vị trí cũ */
 .timeline-labels {
   position: absolute;
   left: 1.5%;
@@ -251,7 +253,10 @@ html {
   outline-offset: 2px;
 }
 
-/* Khung chứa các chấm */
+/* =======================================
+   MỘT DÃY VẠCH ĐỀU DUY NHẤT
+   ======================================= */
+
 .timeline-track {
   position: absolute;
   left: 1.5%;
@@ -261,74 +266,40 @@ html {
   overflow: visible;
 }
 
-/* Vạch chưa đọc */
-
+/* Vạch do JavaScript tạo, khoảng cách đều */
 .timeline-ticks {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: 5px;
-
-  background: repeating-linear-gradient(
-    to right,
-    #858585 0px,
-    #858585 1px,
-    transparent 1px,
-    transparent 5px
-  );
-}
-
-/* Vạch đã đọc */
-
-.timeline-ticks-active {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: var(--progress);
-  height: 15px;
-
-  background: repeating-linear-gradient(
-    to right,
-    #FFE6A4 0px,
-    #FFE6A4 1px,
-    transparent 1px,
-    transparent 5px
-  );
-
-  transition: width 0.12s linear;
-}
-
-/* Vạch đánh dấu chương */
-
-.timeline-marks {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
   height: 15px;
 
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+
+  background: none;
   pointer-events: none;
 }
 
-
-.timeline-marks span {
-  position: relative;
-  height: 10px;
+/* Vạch thường: 1 x 5 px */
+.timeline-ticks > span {
+  display: block;
+  flex: 0 0 1px;
+  width: 1px;
+  height: 5px;
+  background-color: #858585;
+  border: 0;
 }
 
-.timeline-marks span::before {
-  content: "";
-  position: absolute;
-  left: 1px;
-  bottom: 2px;
+/* Vạch gần mốc chương: nhô cao lên 15 px */
+.timeline-ticks > span.is-chapter {
+  height: 15px;
+}
 
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #FFE6A4;
+/* Vạch đã đọc */
+.timeline-ticks > span.is-read {
+  background-color: #FFE6A4;
 }
 
 /* =======================================
@@ -385,7 +356,7 @@ html {
     cursor: none !important;
   }
 
-  /* Chữ I khi rê vào câu hỏi, câu trả lời, quote */
+  /* Chữ I khi rê vào phần phỏng vấn */
   html.strong-cursor-on
   .trong-hieu-halftone > p.p,
 
@@ -470,7 +441,7 @@ html {
   }
 }
 
-/* Ngôi sao Normal xuyên màu theo từng pixel */
+/* Ngôi sao xuyên màu theo pixel */
 .strong-cursor[data-mode="normal"] {
   mix-blend-mode: difference !important;
   pointer-events: none;
@@ -625,7 +596,7 @@ body.lightbox-open {
     height: 95px;
   }
 
-  /* Cỡ chữ và vị trí cũ */
+  /* Giữ nhãn chương mobile như cũ */
   .timeline-labels {
     bottom: 27px;
   }
