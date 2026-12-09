@@ -121,13 +121,13 @@ html {
 
 /* Desktop: 60px */
 .trong-hieu-halftone > .frame + p.p {
-  margin-bottom: 50px;
+  margin-bottom: 60px;
 }
 
 /* Mobile: 30px */
 @media (max-width: 700px) {
   .trong-hieu-halftone > .frame + p.p {
-    margin-bottom: 6px;
+    margin-bottom: 24px;
   }
 }
 /* =====================================
