@@ -626,6 +626,7 @@ body.lightbox-open {
 }
 
 /* Kích hoạt hòa trộn khi Explore hoặc Reveal */
+.strong-cursor[data-mode="normal"],
 .strong-cursor[data-mode="explore"],
 .strong-cursor[data-mode="reveal"] {
   mix-blend-mode: difference;
