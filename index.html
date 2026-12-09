@@ -620,111 +620,6 @@ function updateCursorMode(target) {
 
 
 
-/* PHÁT HIỆN MÀU VÀNG DƯỚI NGÔI SAO */
-
-let cachedImage = null;
-let cachedContext = null;
-let cachedScale = 1;
-
-function isYellowAtPointer(event) {
-  const target = event.target;
-
-  if (!(target instanceof Element)) return false;
-
-  // Vùng chữ vàng bằng HTML
-  if (target.closest(
-    ".frame .div, .timeline-labels a.active"
-  )) {
-    return true;
-  }
-
-  // Kiểm tra điểm màu trong ảnh / SVG
-  const img = target.closest("img");
-
-  if (!img || !img.complete || !img.naturalWidth) {
-    return false;
-  }
-
-  if (!img.closest(".trong-hieu-halftone")) {
-    return false;
-  }
-
-  try {
-    if (cachedImage !== img) {
-      const canvas = document.createElement("canvas");
-
-      cachedScale = Math.min(
-        1,
-        800 / Math.max(img.naturalWidth, img.naturalHeight)
-      );
-
-      canvas.width = Math.max(
-        1, Math.round(img.naturalWidth * cachedScale)
-      );
-      canvas.height = Math.max(
-        1, Math.round(img.naturalHeight * cachedScale)
-      );
-
-      cachedContext = canvas.getContext(
-        "2d", { willReadFrequently: true }
-      );
-
-      cachedContext.drawImage(
-        img, 0, 0, canvas.width, canvas.height
-      );
-
-      cachedImage = img;
-    }
-
-    const rect = img.getBoundingClientRect();
-
-    const scale = Math.min(
-      rect.width / img.naturalWidth,
-      rect.height / img.naturalHeight
-    );
-
-    const drawnWidth = img.naturalWidth * scale;
-    const drawnHeight = img.naturalHeight * scale;
-
-    const x = (event.clientX - rect.left -
-      (rect.width - drawnWidth) / 2) / scale;
-
-    const y = (event.clientY - rect.top -
-      (rect.height - drawnHeight) / 2) / scale;
-
-    if (
-      x < 0 || y < 0 ||
-      x >= img.naturalWidth || y >= img.naturalHeight
-    ) {
-      return false;
-    }
-
-    const pixel = cachedContext.getImageData(
-      Math.floor(x * cachedScale),
-      Math.floor(y * cachedScale),
-      1, 1
-    ).data;
-
-    const [r, g, b, a] = pixel;
-
-    // Phát hiện tông vàng kem trong thiết kế
-    return (
-      a > 150 &&
-      r > 190 &&
-      g > 150 &&
-      b > 75 &&
-      r > b + 20 &&
-      g > b + 10
-    );
-
-  } catch {
-    return false;
-  }
-}
-
-
-    
-
 
 
 
@@ -740,10 +635,6 @@ function isYellowAtPointer(event) {
 
     cursor.classList.add("is-visible");
     updateCursorMode(event.target);
-      cursor.classList.toggle(
-  "on-yellow",
-  isYellowAtPointer(event)
-);
 
     if (frameId === null) {
       frameId = requestAnimationFrame(() => {
