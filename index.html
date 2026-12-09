@@ -652,6 +652,45 @@ Nhưng ở chiều ngược lại, nếu người phụ nữ đã hết yêu, h�
 </main>
 
 
+
+
+
+
+
+
+  <section class="quote-split-section" id="quote-heal">
+  <div class="quote-split-wrap">
+    
+    <!-- phần quote ở giữa -->
+    <div class="quote-center">
+      <img
+        src="images/quote-artboard-1-copy-6.png"
+        alt="Trích dẫn của (S)TRONG về việc học cách đối diện với nỗi buồn và chữa lành trái tim mình"
+        class="quote-center-img"
+      >
+    </div>
+
+    <!-- ảnh trái -->
+    <div class="split-image split-left">
+      <img
+        src="images/artboard-1-copy-8.png"
+        alt=""
+        class="img"
+      >
+    </div>
+
+    <!-- ảnh phải -->
+    <div class="split-image split-right">
+      <img
+        src="images/artboard-1-copy-9.png"
+        alt=""
+        class="img"
+      >
+    </div>
+
+  </div>
+</section>
+
 <!-- ==========================================
      TIMELINE — MỘT DÃY VẠCH DUY NHẤT
      ========================================== -->
@@ -1711,5 +1750,30 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 
+
+
+
+
+
+  <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const splitSection = document.querySelector(".quote-split-section");
+
+  if (!splitSection) return;
+
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        splitSection.classList.add("is-active");
+        obs.unobserve(splitSection);
+      }
+    });
+  }, {
+    threshold: 0.35
+  });
+
+  observer.observe(splitSection);
+});
+</script>
 </body>
 </html>
