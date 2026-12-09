@@ -1677,5 +1677,68 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 
+
+
+
+  
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  const timeline = document.querySelector(
+    ".reading-timeline"
+  );
+
+  // Lấy ảnh bìa đầu tiên của Emagazine
+  const cover = document.querySelector(
+    ".trong-hieu-halftone > img.img"
+  );
+
+  if (!timeline || !cover) return;
+
+  function updateTimelineVisibility() {
+
+    // Vị trí mép dưới ảnh bìa so với màn hình
+    const coverBottom =
+      cover.getBoundingClientRect().bottom;
+
+    // Khi mép dưới ảnh đến 25% chiều cao màn hình
+    const triggerPoint = window.innerHeight * 0.25;
+
+    const shouldShow =
+      window.scrollY > 0 &&
+      coverBottom <= triggerPoint;
+
+    timeline.classList.toggle(
+      "timeline-visible",
+      shouldShow
+    );
+  }
+
+  window.addEventListener(
+    "scroll",
+    updateTimelineVisibility,
+    { passive: true }
+  );
+
+  window.addEventListener(
+    "resize",
+    updateTimelineVisibility
+  );
+
+  window.addEventListener(
+    "load",
+    updateTimelineVisibility
+  );
+
+  cover.addEventListener(
+    "load",
+    updateTimelineVisibility
+  );
+
+  updateTimelineVisibility();
+
+});
+</script>
+
 </body>
 </html>
