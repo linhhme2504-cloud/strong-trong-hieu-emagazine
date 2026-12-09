@@ -30,11 +30,9 @@
 </h1>
 
 <!-- ẢNH BÌA -->
-<img
-  class="img"
-  src="images/Artboard 1 copy 7.png"
-  alt="Ảnh bìa Emagazine (S)TRONG Trọng Hiếu"
-/>
+<img class="img"
+     src="images/Artboard 1 copy 7.png"
+     alt="Ảnh bìa Emagazine (S)TRONG Trọng Hiếu">
 
 <p class="p">
 Rời xa ánh đèn sân khấu và mấy bản hit sôi động, (S)TRONG ngồi xuống chiếc ghế nóng với đúng tinh thần: có sao nói vậy, cực kỳ thẳng thắn và không thiếu những pha trả lời huých nhẹ vào sự hài hước. Bạn sẽ được nghe anh "tự thú" đủ chuyện: từ việc hồi nhỏ tự ti vì chiếc "mũi củ tỏi" di truyền từ bố, tình trạng biến thành con người khó tính nhất hành tinh mỗi khi thiếu ngủ, ước mơ kiếp sau làm... người ngoài hành tinh, cho đến bài học xương máu đằng sau hai câu châm ngôn giúp anh sống sót qua mọi drama đời thường.
@@ -675,7 +673,7 @@ Nhưng ở chiều ngược lại, nếu người phụ nữ đã hết yêu, h�
 (S)TRONG luôn dành sự trân trọng sâu sắc cho sức mạnh tình yêu ở người phụ nữ. Dù là tình yêu dành cho bạn trai, người chồng, hay tình cảm thiêng liêng dành cho bố mẹ, con cái và bạn bè - một khi đã yêu thương, họ sẵn sàng trao đi trọn vẹn tất cả. Sự hy sinh và tình cảm bao la đó chính là điều quý giá và đẹp đẽ nhất ở họ.
 </p>
 
-<!-- ẢNH CUỐI CÙNG -->
+<!-- ẢNH KẾT THÚC -->
 <img class="img"
      src="images/Artboard 7.png"
      alt="Hình kết thúc Emagazine">
@@ -684,7 +682,7 @@ Nhưng ở chiều ngược lại, nếu người phụ nữ đã hết yêu, h�
 
 
 <!-- ==========================================
-     TIMELINE
+     TIMELINE — MỘT DÃY VẠCH DUY NHẤT
      ========================================== -->
 
 <nav class="reading-timeline"
@@ -692,8 +690,13 @@ Nhưng ở chiều ngược lại, nếu người phụ nữ đã hết yêu, h�
 
   <span class="timeline-dot"></span>
 
+  <!-- Tên các chương giữ vị trí như cũ -->
   <div class="timeline-labels">
-    <a href="#intro">MỞ ĐẦU</a>
+
+    <a href="#intro"
+       aria-label="Mở đầu bài phỏng vấn">
+      MỞ ĐẦU
+    </a>
 
     <a href="#chuong-1"
        aria-label="Chương 1: Ý niệm về hạnh phúc và cuộc sống">
@@ -714,19 +717,17 @@ Nhưng ở chiều ngược lại, nếu người phụ nữ đã hết yêu, h�
        aria-label="Chương 4: Góc nhìn về cái chết và sự bao dung">
       04 BAO DUNG
     </a>
+
   </div>
 
+  <!--
+    Chỉ một dãy vạch duy nhất.
+    Không còn timeline-ticks-active
+    hoặc timeline-marks riêng.
+  -->
   <div class="timeline-track">
-    <div class="timeline-ticks"></div>
-    <div class="timeline-ticks-active"></div>
-
-    <div class="timeline-marks">
-      <span></span>
-      <span></span>
-      <span></span>
-      <span></span>
-      <span></span>
-    </div>
+    <div class="timeline-ticks"
+         aria-hidden="true"></div>
   </div>
 
 </nav>
@@ -773,6 +774,149 @@ document.addEventListener("DOMContentLoaded", () => {
   let timelineFrame = 0;
   let previousActive = -1;
 
+  const tickRow = timeline?.querySelector(
+    ".timeline-ticks"
+  );
+
+  let ticks = [];
+  let lastReadIndex = -1;
+
+  /*
+    TÔ MÀU CÁC VẠCH ĐÃ ĐỌC
+
+    Dùng chính các vạch đã tạo,
+    không chồng thêm lớp vàng riêng.
+  */
+  function paintTicks(progress) {
+
+    if (!ticks.length) return;
+
+    const clamped = Math.max(
+      0,
+      Math.min(100, progress)
+    );
+
+    const nextIndex = Math.floor(
+      (clamped / 100) * (ticks.length - 1)
+    );
+
+    if (nextIndex > lastReadIndex) {
+
+      for (
+        let i = lastReadIndex + 1;
+        i <= nextIndex;
+        i++
+      ) {
+        ticks[i].classList.add("is-read");
+      }
+
+    } else if (nextIndex < lastReadIndex) {
+
+      for (
+        let i = nextIndex + 1;
+        i <= lastReadIndex;
+        i++
+      ) {
+        ticks[i].classList.remove("is-read");
+      }
+
+    }
+
+    lastReadIndex = nextIndex;
+  }
+
+  /*
+    TẠO VẠCH CÁCH ĐỀU
+
+    - Khoảng cách mục tiêu khoảng 5 px.
+    - Có 5 mốc: Mở đầu, chương 1–4.
+    - Vạch gần mỗi mốc nhất được nâng cao.
+    - Không chèn thêm vạch mới vào mốc.
+  */
+  function buildTicks() {
+
+    if (!tickRow) return;
+
+    const trackWidth =
+      tickRow.getBoundingClientRect().width;
+
+    if (trackWidth <= 0) return;
+
+    const count = Math.max(
+      6,
+      Math.floor(trackWidth / 5) + 1
+    );
+
+    if (count === ticks.length) return;
+
+    const chapterIndices = new Set(
+      [0, 0.2, 0.4, 0.6, 0.8].map(
+        fraction => Math.round(
+          fraction * (count - 1)
+        )
+      )
+    );
+
+    const fragment =
+      document.createDocumentFragment();
+
+    for (let i = 0; i < count; i++) {
+
+      const tick = document.createElement(
+        "span"
+      );
+
+      if (chapterIndices.has(i)) {
+        tick.classList.add("is-chapter");
+      }
+
+      fragment.appendChild(tick);
+    }
+
+    tickRow.replaceChildren(fragment);
+
+    ticks = [...tickRow.children];
+
+    lastReadIndex = -1;
+
+    const progress = parseFloat(
+      timeline.style.getPropertyValue(
+        "--progress"
+      )
+    ) || 0;
+
+    paintTicks(progress);
+  }
+
+  buildTicks();
+
+  /*
+    Tự tạo lại vạch nếu chiều rộng
+    trình duyệt thay đổi.
+  */
+  if (
+    tickRow &&
+    "ResizeObserver" in window
+  ) {
+
+    const resizeObserver =
+      new ResizeObserver(() => {
+
+        buildTicks();
+        scheduleTimeline();
+
+      });
+
+    resizeObserver.observe(tickRow);
+  }
+
+
+  /*
+    TIẾN ĐỘ THEO TỪNG CHƯƠNG
+
+    Giữ nguyên cách tính cũ:
+    Mở đầu → Chương 1 → 2 → 3 → 4 → Cuối bài.
+  */
   function updateTimeline() {
 
     if (!timeline) return;
@@ -801,7 +945,7 @@ document.addEventListener("DOMContentLoaded", () => {
           0,
           Math.min(
             absoluteTop -
-            window.innerHeight * .2,
+            window.innerHeight * 0.2,
             maxScroll
           )
         );
@@ -850,11 +994,20 @@ document.addEventListener("DOMContentLoaded", () => {
       current = 0;
     }
 
-    timeline.style.setProperty(
-      "--progress",
-      `${Math.max(0, Math.min(progress, 100))}%`
+    progress = Math.max(
+      0,
+      Math.min(progress, 100)
     );
 
+    // Lưu tiến độ và tô màu đúng vạch
+    timeline.style.setProperty(
+      "--progress",
+      `${progress}%`
+    );
+
+    paintTicks(progress);
+
+    // Làm sáng nhãn chương đang đọc
     links.forEach((link, index) => {
 
       const active =
@@ -904,7 +1057,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const left =
           link.offsetLeft -
-          (nav.clientWidth - link.offsetWidth) / 2;
+          (nav.clientWidth -
+           link.offsetWidth) / 2;
 
         nav.scrollTo({
           left: Math.max(0, left),
@@ -914,20 +1068,20 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
       }
-
     }
-
   }
 
   function scheduleTimeline() {
 
     if (timelineFrame) return;
 
-    timelineFrame = requestAnimationFrame(() => {
-      timelineFrame = 0;
-      updateTimeline();
-    });
+    timelineFrame =
+      requestAnimationFrame(() => {
 
+        timelineFrame = 0;
+        updateTimeline();
+
+      });
   }
 
   window.addEventListener(
@@ -938,7 +1092,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   window.addEventListener(
     "resize",
-    scheduleTimeline
+    () => {
+      buildTicks();
+      scheduleTimeline();
+    }
   );
 
   window.addEventListener(
@@ -1098,14 +1255,13 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
     closeButton.focus();
-
   }
 
   function closeImage() {
 
-    if (!lightbox.classList.contains("active")) {
-      return;
-    }
+    if (
+      !lightbox.classList.contains("active")
+    ) return;
 
     lightbox.classList.remove(
       "active"
@@ -1121,7 +1277,6 @@ document.addEventListener("DOMContentLoaded", () => {
     ) {
       previousFocus.focus();
     }
-
   }
 
   const images = article.querySelectorAll(
@@ -1225,11 +1380,11 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
     /*
-      KÍCH THƯỚC MỚI = 2/3 KÍCH THƯỚC CŨ
+      Kích thước = 2/3 kích thước gốc
 
-      Normal:  32px -> 21.33px
-      Explore: 52px -> 34.67px
-      Reveal:  58px -> 38.67px
+      Normal  : 21.33px
+      Explore : 34.67px
+      Reveal  : 38.67px
     */
 
     cursor.innerHTML = `
@@ -1292,7 +1447,6 @@ document.addEventListener("DOMContentLoaded", () => {
           fill="#F6D88E"
         />
       </svg>
-
     `;
 
     document.body.appendChild(cursor);
@@ -1306,14 +1460,14 @@ document.addEventListener("DOMContentLoaded", () => {
     let cursorFrame = 0;
 
     /*
-      TRẠNG THÁI CON TRỎ:
+      Trạng thái:
 
-      - Ảnh bìa: Normal
+      - Bìa: Normal
       - Đoạn phỏng vấn: chữ I
       - Câu hỏi: chữ I
       - Trích dẫn: chữ I
-      - Ảnh minh họa khác: Explore
-      - Nút / link: Reveal
+      - Ảnh khác: Explore
+      - Nút và liên kết: Reveal
       - Tiêu đề chương: Normal
     */
 
@@ -1336,21 +1490,23 @@ document.addEventListener("DOMContentLoaded", () => {
         'iframe, input, textarea, select, [contenteditable="true"]'
       );
 
-      /*
-        Khi rê lên chữ:
-        Ẩn ngôi sao để con trỏ chữ I mặc định
-        hiện ra theo CSS.
-      */
+      // Ẩn ngôi sao, hiện con trỏ chữ I
       if (isReadingText || isNativeControl) {
-        cursor.classList.add("is-suspended");
+
+        cursor.classList.add(
+          "is-suspended"
+        );
+
         return;
       }
 
-      cursor.classList.remove("is-suspended");
+      cursor.classList.remove(
+        "is-suspended"
+      );
 
       let mode = "normal";
 
-      /* Ảnh bìa giữ ngôi sao */
+      // Ảnh bìa: giữ ngôi sao
       const coverImage = article.querySelector(
         "img.img"
       );
@@ -1361,7 +1517,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       }
 
-      /* Tiêu đề chương */
+      // Tiêu đề chương
       else if (target.closest(
         ".trong-hieu-halftone > img.tieu-de"
       )) {
@@ -1370,7 +1526,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       }
 
-      /* Ảnh minh họa khác: Explore */
+      // Các ảnh minh họa còn lại: Explore
       else if (target.closest(
         ".trong-hieu-halftone > img.img"
       )) {
@@ -1379,7 +1535,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       }
 
-      /* Link hoặc nút: Reveal */
+      // Nút và liên kết: Reveal
       else if (target.closest(
         'a, button, [role="button"]'
       )) {
@@ -1389,10 +1545,9 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       cursor.dataset.mode = mode;
-
     }
 
-    /* Di chuyển theo chuột */
+    // Di chuyển theo chuột
     document.addEventListener(
       "pointermove",
       event => {
@@ -1428,7 +1583,6 @@ document.addEventListener("DOMContentLoaded", () => {
       { passive: true }
     );
 
-    /* Đổi trạng thái khi rê qua phần tử */
     document.addEventListener(
       "pointerover",
       event => {
@@ -1440,7 +1594,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     );
 
-    /* Khi nhấn chuột */
+    // Nhấn và thả chuột
     document.addEventListener(
       "pointerdown",
       () => {
@@ -1463,7 +1617,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     );
 
-    /* Khi chuột rời trang */
+    // Chuột rời trang
     document.addEventListener(
       "pointerout",
       event => {
@@ -1489,7 +1643,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     );
 
-    /* Không che thao tác trên video YouTube */
+    // Tránh che điều khiển YouTube
     document.querySelectorAll(
       "iframe"
     ).forEach(frame => {
