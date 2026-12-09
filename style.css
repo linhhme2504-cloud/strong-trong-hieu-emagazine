@@ -196,139 +196,73 @@ html {
   transform: none;
 }
 
-/* =======================================
-   06. TIMELINE
-   KÍCH THƯỚC VÀ VỊ TRÍ NHÃN GỐC
-   ======================================= */
+/* 06 TIMELINE */
 
-.reading-timeline {
-  --progress: 0%;
-
-  position: fixed;
-  left: 0;
-  bottom: 0;
-
-  width: 100%;
-  height: 125px;
-  z-index: 9999;
-  border: none;
-
-  background: linear-gradient(
-    to bottom,
-    rgba(2, 96, 175, 0) 0%,
-    rgba(2, 96, 175, 1) 100%
-  );
-}
-
-/* Giữ nhãn nhỏ, cùng vị trí ban đầu */
-.timeline-labels {
-  position: absolute;
-  left: 1.5%;
-  right: 1.5%;
-  bottom: 29px;
-
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-}
-
-.timeline-labels a {
-  font-family: Arial, sans-serif;
-  font-size: 10px;
-  font-weight: 400;
-
-  color: #858585;
-  text-decoration: none;
-  white-space: nowrap;
-
-  transition: color .3s ease;
-}
-
-.timeline-labels a:hover,
-.timeline-labels a.active,
-.timeline-labels a:focus-visible {
-  color: #FFE6A4;
-}
-
-.timeline-labels a:focus-visible {
-  outline: 1px solid #FFE6A4;
-  outline-offset: 2px;
-}
-
-/* Tiến độ dạng chấm tròn */
+/* Khung chứa các chấm */
 .timeline-track {
   position: absolute;
   left: 1.5%;
   right: 1.5%;
   bottom: 9px;
-
   height: 17px;
   overflow: visible;
 }
+
+/* Vạch chưa đọc */
 
 .timeline-ticks {
   position: absolute;
   left: 0;
   bottom: 0;
   width: 100%;
-  height: 10px;
+  height: 5px;
 
-  background-image:
-    radial-gradient(
-      circle at 4px 5px,
-      #858585 2px,
-      transparent 2.1px
-    );
-  background-size: 8px 10px;
-  background-repeat: repeat-x;
+  background: repeating-linear-gradient(
+    to right,
+    #858585 0px,
+    #858585 1px,
+    transparent 1px,
+    transparent 5px
+  );
 }
+
+/* Vạch đã đọc */
 
 .timeline-ticks-active {
   position: absolute;
   left: 0;
   bottom: 0;
-
   width: var(--progress);
-  height: 10px;
+  height: 15px;
 
-  background-image:
-    radial-gradient(
-      circle at 4px 5px,
-      #FFE6A4 2px,
-      transparent 2.1px
-    );
-  background-size: 8px 10px;
-  background-repeat: repeat-x;
+  background: repeating-linear-gradient(
+    to right,
+    #FFE6A4 0px,
+    #FFE6A4 1px,
+    transparent 1px,
+    transparent 5px
+  );
 
-  transition: width .12s linear;
+  transition: width 0.12s linear;
 }
+
+/* Vạch đánh dấu chương */
 
 .timeline-marks {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
+  height: 15px;
 
-  height: 10px;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   pointer-events: none;
 }
 
 .timeline-marks span {
-  position: relative;
-  height: 10px;
-}
-
-.timeline-marks span::before {
-  content: "";
-  position: absolute;
-  left: 1px;
-  bottom: 2px;
-
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #FFE6A4;
+  height: 15px;
+  border-left: 1px solid #FFE6A4;
 }
 
 /* =======================================
