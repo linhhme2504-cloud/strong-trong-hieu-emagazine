@@ -762,3 +762,86 @@ body.lightbox-open {
     transform: none;
   }
 }
+
+
+
+
+
+
+
+.quote-split-section {
+  position: relative;
+  width: 100%;
+  padding: 80px 0;
+  overflow: hidden;
+}
+
+.quote-split-wrap {
+  position: relative;
+  width: min(1600px, 100%);
+  margin: 0 auto;
+  min-height: 560px; /* chỉnh theo ảnh thật */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Quote ở giữa */
+.quote-center {
+  position: relative;
+  z-index: 1;
+  width: min(780px, 46vw);
+}
+
+.quote-center-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 2 ảnh hai bên */
+.split-image {
+  position: absolute;
+  top: 0;
+  width: min(430px, 23vw);
+  z-index: 2;
+  transition:
+    transform 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 1.2s ease;
+  will-change: transform;
+}
+
+.split-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* vị trí cuối cùng như layout gốc */
+.split-left {
+  left: 0;
+  transform: translateX(50%);
+}
+
+.split-right {
+  right: 0;
+  transform: translateX(-50%);
+}
+
+/* trạng thái ban đầu: kéo cả 2 ảnh vào giữa */
+.quote-split-section:not(.is-active) .split-left {
+  transform: translateX(105%);
+}
+
+.quote-split-section:not(.is-active) .split-right {
+  transform: translateX(-105%);
+}
+
+/* khi active: mở ra 2 bên */
+.quote-split-section.is-active .split-left {
+  transform: translateX(0);
+}
+
+.quote-split-section.is-active .split-right {
+  transform: translateX(0);
+}
