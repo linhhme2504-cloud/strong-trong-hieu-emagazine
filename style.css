@@ -118,6 +118,18 @@ html {
   text-align: justify;
 }
 
+
+/* Desktop: 60px */
+.trong-hieu-halftone > .frame + p.p {
+  margin-bottom: 50px;
+}
+
+/* Mobile: 30px */
+@media (max-width: 700px) {
+  .trong-hieu-halftone > .frame + p.p {
+    margin-bottom: 6px;
+  }
+}
 /* =====================================
    04. HIỆU ỨNG CÂU HỎI / CÂU TRẢ LỜI
    ===================================== */
