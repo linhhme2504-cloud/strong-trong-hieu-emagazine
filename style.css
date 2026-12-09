@@ -313,10 +313,6 @@ html {
   pointer-events: none;
 }
 
-.timeline-marks span {
-  height: 15px;
-  border-left: 1px solid #FFE6A4;
-}
 
 .timeline-marks span {
   position: relative;
