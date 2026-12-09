@@ -608,3 +608,49 @@ body.lightbox-open {
 
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
+/* Cho phép con trỏ không chặn nhấp chuột */
+.strong-cursor {
+  pointer-events: none;
+}
+
+/* Kích hoạt hòa trộn khi Explore hoặc Reveal */
+.strong-cursor[data-mode="explore"],
+.strong-cursor[data-mode="reveal"] {
+  mix-blend-mode: difference;
+}
+
+/* Explore: hình tròn trắng để đảo màu nền */
+.strong-cursor[data-mode="explore"]
+.cursor-explore circle {
+  fill: #ffffff;
+}
+
+/* Mũi tên bên trong giữ vùng màu nền */
+.strong-cursor[data-mode="explore"]
+.cursor-explore path {
+  stroke: #000000;
+}
+
+/* Reveal: đường tròn hòa trộn với nội dung */
+.strong-cursor[data-mode="reveal"]
+.cursor-reveal circle {
+  stroke: #ffffff;
+}
+
+/* Chấm trung tâm Reveal */
+.strong-cursor[data-mode="reveal"]
+.cursor-reveal circle:last-child {
+  fill: #ffffff;
+}
