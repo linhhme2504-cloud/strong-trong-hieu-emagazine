@@ -1,9 +1,9 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600&family=Darker+Grotesque:wght@500&display=swap');
 
-/* =====================================
+/* =======================================
    01. BỐ CỤC CHUNG
-   ===================================== */
+   ======================================= */
 
 html,
 body {
@@ -12,21 +12,56 @@ body {
   background: #0260AF;
 }
 
+
+
+/* Màu câu hỏi */
+
+.trong-hieu-halftone .qa-yellow-block .frame .div {
+  color: #0260AF;
+}
+
+/* Màu câu trả lời */
+
+.trong-hieu-halftone .qa-yellow-block > p.p {
+  color: #144773;
+}
+
+/* Không tạo khoảng cách thừa cuối khối */
+
+.trong-hieu-halftone .qa-yellow-block > p.p:last-child {
+  margin-bottom: 0;
+}
+
+/* ==========================================
+   MOBILE
+   ========================================== */
+
+@media (max-width: 700px) {
+
+  .trong-hieu-halftone > .qa-yellow-block {
+    gap: 24px;
+    padding: 32px 0;
+  }
+}
+
+
 html {
   scroll-behavior: smooth;
 }
 
 .trong-hieu-halftone {
-  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 40px;
+
+  position: relative;
   width: 100%;
-  height: auto;
   min-height: 100vh;
-  margin-bottom: 0;
+  height: auto;
+
   padding-bottom: 0;
+  margin-bottom: 0;
   background: #0260AF;
 }
 
@@ -41,36 +76,54 @@ html {
   outline-offset: 4px;
 }
 
-/* =====================================
+/* =======================================
    02. HÌNH ẢNH
-   ===================================== */
+   ======================================= */
 
 .trong-hieu-halftone > img.img {
   width: 100%;
   max-width: none;
   height: auto;
+  aspect-ratio: auto;
   object-fit: contain;
   flex-shrink: 0;
 }
 
 .trong-hieu-halftone > img.tieu-de {
-  width: min(832px, calc(100% - 32px));
+  width: min(832px, calc(60% - 32px));
   height: auto;
+  aspect-ratio: auto;
   object-fit: contain;
   flex-shrink: 0;
   scroll-margin-top: 20px;
 }
 
-/* =====================================
+.trong-hieu-halftone > img.artboard-copy,
+.trong-hieu-halftone > img.artboard-copy-2,
+.trong-hieu-halftone > img.artboard-copy-3,
+.trong-hieu-halftone > img.artboard-copy-4,
+.trong-hieu-halftone > img.artboard-2,
+.trong-hieu-halftone > img.artboard-3,
+.trong-hieu-halftone > img.artboard-4,
+.trong-hieu-halftone > img.img-3,
+.trong-hieu-halftone > img.img-4 {
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* =======================================
    03. CÂU HỎI VÀ CÂU TRẢ LỜI
-   ===================================== */
+   ======================================= */
 
 .trong-hieu-halftone .frame {
-  position: relative;
   display: flex;
+  width: min(831px, calc(100% - 32px));
   align-items: flex-start;
   gap: 40px;
-  width: min(831px, calc(100% - 32px));
+  position: relative;
   flex: 0 0 auto;
 }
 
@@ -79,6 +132,7 @@ html {
   height: 38px;
   min-width: 38px;
   flex: 0 0 38px;
+  aspect-ratio: 1;
   object-fit: contain;
   transition: transform .3s ease;
 }
@@ -90,18 +144,19 @@ html {
 .trong-hieu-halftone .frame .div {
   flex: 1;
   min-width: 0;
+  width: auto;
   margin: -1px 0 0;
 
   font-family: "Be Vietnam Pro", sans-serif;
   font-size: 31px;
   font-weight: 600;
-  line-height: 1.35;
+  line-height: normal;
   color: #FFE6A4;
 }
 
-.trong-hieu-halftone .p,
+.trong-hieu-halftone .text-wrapper,
 .trong-hieu-halftone .tr-l-i,
-.trong-hieu-halftone .text-wrapper {
+.trong-hieu-halftone .p {
   position: relative;
   width: min(650px, calc(100% - 32px));
   max-width: calc(100% - 32px);
@@ -110,54 +165,18 @@ html {
   font-size: 20px;
   font-weight: 500;
   line-height: 29.4px;
+  letter-spacing: 0;
   color: #FFFFFF;
 }
 
-.trong-hieu-halftone .tr-l-i,
-.trong-hieu-halftone .text-wrapper {
+.trong-hieu-halftone .text-wrapper,
+.trong-hieu-halftone .tr-l-i {
   text-align: justify;
 }
 
-
-/* Desktop: 60px */
-.trong-hieu-halftone > .frame + p.p {
-  margin-bottom: 60px;
-}
-
-/* Mobile: 30px */
-@media (max-width: 700px) {
-  .trong-hieu-halftone > .frame + p.p {
-    margin-bottom: 40px;
-  }
-}
-/* =====================================
-   04. HIỆU ỨNG CÂU HỎI / CÂU TRẢ LỜI
-   ===================================== */
-
-/* Chỉ ẩn phần tử đã được JS quản lý */
-@media (prefers-reduced-motion: no-preference) {
-
-  html body .trong-hieu-halftone
-  > .qa-motion[data-qa-reveal] {
-    opacity: 0 !important;
-    transform: translateY(24px) !important;
-    filter: none !important;
-
-    transition:
-      opacity .52s ease,
-      transform .52s cubic-bezier(.22, 1, .36, 1) !important;
-  }
-
-  html body .trong-hieu-halftone
-  > .qa-motion[data-qa-reveal].is-visible {
-    opacity: 1 !important;
-    transform: translateY(0) !important;
-  }
-}
-
-/* =====================================
-   05. VIDEO
-   ===================================== */
+/* =======================================
+   04. VIDEO
+   ======================================= */
 
 .video-section {
   width: 50%;
@@ -176,9 +195,10 @@ html {
   border: 0;
 }
 
-/* =====================================
-   06. SCROLL REVEAL CHO ARTWORK
-   ===================================== */
+/* =======================================
+   05. SCROLL REVEAL
+   Chỉ dùng cho hình, video và tiêu đề
+   ======================================= */
 
 .trong-hieu-halftone .fx-hidden,
 .trong-hieu-halftone .fx-show {
@@ -197,9 +217,7 @@ html {
   transform: none;
 }
 
-/* =====================================
-   07. TIMELINE
-   ===================================== */
+/*  06. TIMELINE*/
 
 .reading-timeline {
   --progress: 0%;
@@ -207,10 +225,10 @@ html {
   position: fixed;
   left: 0;
   bottom: 0;
-  z-index: 9999;
 
   width: 100%;
   height: 125px;
+  z-index: 9999;
   border: none;
 
   background: linear-gradient(
@@ -218,27 +236,9 @@ html {
     rgba(2, 96, 175, 0) 0%,
     rgba(2, 96, 175, 1) 100%
   );
-
-  /* Fade In khi gần hết ảnh bìa */
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translateY(10px);
-
-  transition:
-    opacity .6s ease,
-    transform .6s ease,
-    visibility .6s ease;
 }
 
-.reading-timeline.timeline-visible {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transform: translateY(0);
-}
-
-/* Nhãn chương: kích thước và vị trí nhỏ */
+/* Giữ nhãn nhỏ, cùng vị trí ban đầu */
 .timeline-labels {
   position: absolute;
   left: 1.5%;
@@ -253,10 +253,11 @@ html {
   font-family: Arial, sans-serif;
   font-size: 10px;
   font-weight: 400;
-  color: #858585;
 
-  white-space: nowrap;
+  color: #858585;
   text-decoration: none;
+  white-space: nowrap;
+
   transition: color .3s ease;
 }
 
@@ -271,7 +272,7 @@ html {
   outline-offset: 2px;
 }
 
-/* Một dãy vạch duy nhất */
+/* Các vạch nằm trên cùng một hàng, cách đều, không thêm dấu riêng */
 .timeline-track {
   position: absolute;
   left: 1.5%;
@@ -280,66 +281,42 @@ html {
   height: 17px;
   overflow: visible;
 }
-
 .timeline-ticks {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-
+  inset: auto 0 0;
+  height: 15px;
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-
-  height: 15px;
   background: none;
   pointer-events: none;
 }
-
-/* Vạch xám mặc định */
 .timeline-ticks > span {
-  position: relative;
   display: block;
+  position: relative;
   flex: 0 0 1px;
   width: 1px;
   height: 5px;
   background: #858585;
 }
-
-/* Vạch chương = 3/4 chiều cao cũ */
-.timeline-ticks > span.is-chapter {
-  height: 11.25px;
-}
-
-/* Vạch vàng mọc lên từ dưới */
+.timeline-ticks > span.is-chapter {height: 11.25px;}
 .timeline-ticks > span::after {
   content: "";
   position: absolute;
   left: 0;
   bottom: 0;
-
   width: 1px;
   height: 8px;
   background: #FFE6A4;
-
   transform: scaleY(0);
-  transform-origin: bottom center;
-
-  transition:
-    transform .32s cubic-bezier(.22, 1, .36, 1);
+  transform-origin: bottom;
+  transition: transform .32s cubic-bezier(.22,1,.36,1);
 }
-
-.timeline-ticks > span.is-chapter::after {
-  height: 11.25px;
-}
-
-.timeline-ticks > span.is-read::after {
-  transform: scaleY(1);
-}
-
-/* =====================================
-   08. TRÍCH DẪN NỔI BẬT
-   ===================================== */
+.timeline-ticks > span.is-chapter::after { height: 11.25px; }
+.timeline-ticks > span.is-read::after { transform: scaleY(1); }
+/* =======================================
+   07. TRÍCH DẪN NỔI BẬT
+   ======================================= */
 
 .trong-hieu-halftone > .chapter-pullquote {
   position: relative;
@@ -362,126 +339,36 @@ html {
   font-family: "Be Vietnam Pro", sans-serif;
   font-size: 12px;
   font-weight: 600;
+  line-height: 1.2;
   letter-spacing: .09em;
   text-transform: uppercase;
 }
 
 .chapter-pullquote blockquote {
   margin: 0;
+
   color: #FFE6A4;
   font-family: "Be Vietnam Pro", sans-serif;
   font-size: clamp(22px, 2.35vw, 29px);
   font-weight: 600;
   line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
-/* =====================================
-   09. HIỆU ỨNG 3 ẢNH MỞ HAI BÊN
-   ===================================== */
-
-/*
-  LEFT:   Artboard 1 copy 8.png
-  CENTER: Artboard 1 copy 6.png
-  RIGHT:  Artboard 1 copy 9.png
-
-  Tỷ lệ được xác định theo ảnh mẫu
-  có kích thước 1901 x 550.
-*/
-
-.trong-hieu-halftone > .quote-door {
-  --left-shift: 0px;
-  --right-shift: 0px;
-
-  position: relative;
-  box-sizing: border-box;
-
-  width: 100%;
-  aspect-ratio: 1901 / 550;
-
-  overflow: hidden;
-  isolation: isolate;
-  background: #0260AF;
-}
-
-.quote-door > div {
-  position: absolute;
-  top: 0;
-  height: 100%;
-  overflow: hidden;
-}
-
-.quote-door > div > img {
-  position: relative;
-  display: block;
-
-  width: 100% !important;
-  height: 100% !important;
-  max-width: none !important;
-
-  object-fit: fill;
-}
-
-/* Phần quote nằm ở lớp sau */
-.quote-door__center {
-  left: 23.04%;
-  width: 53.56%;
-  z-index: 1;
-
-  opacity: 0;
-  transition: opacity .65s ease .18s;
-}
-
-/* Ảnh bên trái */
-.quote-door__left {
-  left: 0;
-  width: 23.04%;
-  z-index: 2;
-
-  transform: translate3d(
-    var(--left-shift), 0, 0
-  );
-
-  transition:
-    transform 1.15s cubic-bezier(.22, 1, .36, 1);
-}
-
-/* Ảnh bên phải */
-.quote-door__right {
-  right: 0;
-  width: 23.40%;
-  z-index: 2;
-
-  transform: translate3d(
-    calc(-1 * var(--right-shift)), 0, 0
-  );
-
-  transition:
-    transform 1.15s cubic-bezier(.22, 1, .36, 1);
-}
-
-/* Cuộn tới: mở sang hai phía */
-.quote-door.is-open .quote-door__left,
-.quote-door.is-open .quote-door__right {
-  transform: translate3d(0, 0, 0);
-}
-
-/* Trích dẫn hiện dần */
-.quote-door.is-open .quote-door__center {
-  opacity: 1;
-}
-
-/* =====================================
-   10. CUSTOM CURSOR
-   ===================================== */
+/* =======================================
+   08. CUSTOM CURSOR
+   ======================================= */
 
 @media (hover: hover) and (pointer: fine) {
 
+  /* Ẩn con trỏ mặc định ngoài vùng văn bản */
   html.strong-cursor-on,
   html.strong-cursor-on
   *:not(iframe):not(input):not(textarea):not(select) {
     cursor: none !important;
   }
 
+  /* Chữ I khi rê vào câu hỏi, câu trả lời, quote */
   html.strong-cursor-on
   .trong-hieu-halftone > p.p,
 
@@ -501,6 +388,11 @@ html {
   .trong-hieu-halftone .chapter-pullquote figcaption {
     cursor: text !important;
     user-select: text;
+  }
+
+  html.strong-cursor-on input,
+  html.strong-cursor-on textarea {
+    cursor: text !important;
   }
 
   .strong-cursor {
@@ -539,9 +431,17 @@ html {
   }
 
   .strong-cursor[data-mode="normal"]
-  .cursor-normal,
+  .cursor-normal {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
   .strong-cursor[data-mode="explore"]
-  .cursor-explore,
+  .cursor-explore {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
   .strong-cursor[data-mode="reveal"]
   .cursor-reveal {
     opacity: 1;
@@ -553,6 +453,7 @@ html {
   }
 }
 
+/* Ngôi sao Normal xuyên màu theo từng pixel */
 .strong-cursor[data-mode="normal"] {
   mix-blend-mode: difference !important;
   pointer-events: none;
@@ -561,11 +462,16 @@ html {
 .strong-cursor[data-mode="normal"]
 .cursor-normal path {
   fill: #FFFFFF !important;
+  transition: none;
 }
 
-/* =====================================
-   11. LIGHTBOX
-   ===================================== */
+/* =======================================
+   09. LIGHTBOX
+   ======================================= */
+
+.trong-hieu-halftone > img.img {
+  cursor: pointer;
+}
 
 .image-lightbox {
   position: fixed;
@@ -597,9 +503,9 @@ html {
 
 .image-lightbox img {
   display: block;
+
   max-width: 95vw;
   max-height: 90vh;
-
   width: auto;
   height: auto;
   object-fit: contain;
@@ -621,23 +527,29 @@ html {
   position: absolute;
   top: 22px;
   right: 30px;
-  z-index: 2;
 
-  border: 0;
+  border: none;
   background: transparent;
-  color: #FFE6A4;
 
   font-size: 36px;
+  color: #FFE6A4;
   cursor: pointer;
+  z-index: 2;
+
+  transition: transform .3s ease;
+}
+
+.lightbox-close:hover {
+  transform: rotate(90deg);
 }
 
 body.lightbox-open {
   overflow: hidden;
 }
 
-/* =====================================
-   12. ACCESSIBILITY
-   ===================================== */
+/* =======================================
+   10. ACCESSIBILITY
+   ======================================= */
 
 .sr-only {
   position: absolute !important;
@@ -669,14 +581,15 @@ body.lightbox-open {
   top: 12px;
 }
 
-/* =====================================
-   13. RESPONSIVE
-   ===================================== */
+/* =======================================
+   11. RESPONSIVE
+   ======================================= */
 
 @media (max-width: 700px) {
 
   .trong-hieu-halftone {
     gap: 24px;
+    padding-bottom: 0;
   }
 
   .trong-hieu-halftone .frame {
@@ -695,6 +608,7 @@ body.lightbox-open {
     height: 95px;
   }
 
+  /* Cỡ chữ và vị trí cũ */
   .timeline-labels {
     bottom: 27px;
   }
@@ -711,26 +625,17 @@ body.lightbox-open {
 
   .chapter-pullquote blockquote {
     font-size: 21px;
+    line-height: 1.48;
   }
 
   .image-lightbox {
     padding: 16px;
   }
-
-  /* Mobile: hiện luôn layout ảnh hoàn chỉnh */
-  .quote-door__left,
-  .quote-door__right {
-    transform: none !important;
-  }
-
-  .quote-door__center {
-    opacity: 1 !important;
-  }
 }
 
-/* =====================================
-   14. REDUCED MOTION
-   ===================================== */
+/* =======================================
+   12. REDUCED MOTION
+   ======================================= */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -738,111 +643,636 @@ body.lightbox-open {
     scroll-behavior: auto;
   }
 
-  .qa-motion,
-  .fx-hidden,
-  .fx-show {
+  .trong-hieu-halftone *,
+  .trong-hieu-halftone *::before,
+  .trong-hieu-halftone *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .trong-hieu-halftone .fx-hidden,
+  .trong-hieu-halftone .fx-show {
     opacity: 1 !important;
     transform: none !important;
-    transition: none !important;
   }
 
-  .timeline-ticks > span::after,
-  .quote-door__left,
-  .quote-door__right,
-  .quote-door__center,
   .strong-cursor .cursor-icon,
   .image-lightbox,
-  .image-lightbox img {
+  .image-lightbox img,
+  .lightbox-close {
     transition: none !important;
-  }
-
-  .reading-timeline {
-    transform: none;
-    transition: none;
   }
 }
 
-/* MOBILE: CHỈ HIỂN THỊ ẢNH QUOTE 6 */
+
+/* ============================================================
+   13. HIỆU ỨNG Q&A NGUYÊN BẢN (GIỮ 45px / .75s / blur 3px)
+   Hỗ trợ cả Q&A nằm trong layout editorial mới.
+   ============================================================ */
+@media (prefers-reduced-motion: no-preference) {
+  .trong-hieu-halftone .qa-motion[data-qa-reveal] {
+    opacity: 0;
+    transform: translateY(45px);
+    filter: blur(3px);
+    transition: opacity .75s ease,
+      transform .75s cubic-bezier(.22,1,.36,1),
+      filter .75s ease;
+  }
+  .trong-hieu-halftone .qa-motion[data-qa-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+  .trong-hieu-halftone .qa-answer[data-qa-reveal] {
+    transition-delay: .12s;
+  }
+}
+
+/* ============================================================
+   14. ARTBOARD 8 (TRÁI), 6 (GIỮA), 9 (PHẢI)
+   Desktop mở như cánh cửa; mobile chỉ hình 6.
+   ============================================================ */
+.trong-hieu-halftone > .quote-door {
+  --left-shift: 0px;
+  --right-shift: 0px;
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  aspect-ratio: 1901 / 550;
+  overflow: hidden;
+  isolation: isolate;
+  background: #0260AF;
+}
+.quote-door > div { position: absolute; top: 0; height: 100%; overflow: hidden; }
+.quote-door > div > img {
+  display: block; position: relative;
+  width: 100% !important; height: 100% !important;
+  max-width: none !important; object-fit: fill;
+}
+.quote-door__center {
+  left: 23.04%; width: 53.56%; z-index: 1;
+  opacity: 0;
+  transition: opacity .65s ease .18s;
+}
+.quote-door__left {
+  left: 0; width: 23.04%; z-index: 2;
+  transform: translate3d(var(--left-shift),0,0);
+  transition: transform 1.15s cubic-bezier(.22,1,.36,1);
+}
+.quote-door__right {
+  right: 0; width: 23.40%; z-index: 2;
+  transform: translate3d(calc(-1 * var(--right-shift)),0,0);
+  transition: transform 1.15s cubic-bezier(.22,1,.36,1);
+}
+.quote-door.is-open .quote-door__left,
+.quote-door.is-open .quote-door__right {transform: translate3d(0,0,0);}
+.quote-door.is-open .quote-door__center {opacity: 1;}
+
+/* ============================================================
+   15. TIMELINE — CHỈ FADE IN TRÊN DESKTOP
+   ============================================================ */
+.reading-timeline {
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity .6s ease, transform .6s ease, visibility .6s ease;
+}
+.reading-timeline.timeline-visible {
+  opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0);
+}
+
+/* ============================================================
+   16. EDITORIAL 01 — CHƯƠNG 2: CHUYỂN NỀN / BẤT ĐỐI XỨNG
+   ============================================================ */
+.editorial-family {
+  display: block; position: relative; isolation: isolate;
+  box-sizing: border-box; width: 100%;
+  padding: clamp(52px,7vw,116px) max(24px,calc((100vw - 1320px)/2)) 70px;
+  background: linear-gradient(
+    180deg,
+
+    #FFE6A4 5%,
+    #FFE6A4 100%
+  );
+  color: #064D8B;
+  overflow: hidden;
+}
+.editorial-family::before {
+  content: ""; position: absolute; z-index: -1;
+  width: clamp(230px,33vw,610px); aspect-ratio: 1;
+  border: 1px dashed rgba(2,96,175,.25); border-radius: 50%;
+  top: -22%; left: -12%; transform: rotate(12deg);
+}
+.editorial-family__grid {
+  display: grid; grid-template-columns: minmax(180px, .54fr) minmax(0, 1fr);
+  align-items: start; gap: clamp(32px,5vw,82px);
+}
+.editorial-family__label {
+  position: sticky; top: 12vh;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 26px;
+  color: #0260AF;
+}
+.editorial-family__index,
+.editorial-family__note {
+  font: 600 12px/1.7 "Be Vietnam Pro", sans-serif; letter-spacing: .12em;
+}
+.editorial-family__big {
+  font: italic 600 clamp(37px,4.5vw,80px)/1.07 "Be Vietnam Pro", sans-serif;
+  letter-spacing: -.07em;
+}
+.editorial-family__note { opacity: .68; }
+.editorial-family__content {
+  display: flex; flex-direction: column; align-items: center; gap: 40px;
+  min-width: 0;
+}
+.trong-hieu-halftone .editorial-family .frame,
+.trong-hieu-halftone .editorial-family .p {
+  box-sizing: border-box; width: 100%; max-width: none;
+}
+.trong-hieu-halftone .editorial-family .frame .div {color:#0260AF;}
+.trong-hieu-halftone .editorial-family .p {color:#144773;}
+.editorial-family__image { margin-top: clamp(32px,5vw,64px); }
+.editorial-family__image img.img {
+  width: 100%; max-width:100%; height:auto; object-fit:contain; cursor:pointer;
+}
+
+/* ============================================================
+   17. EDITORIAL 02 — CHƯƠNG 3: NHỊP STICKY BẢN SẮC
+   ============================================================ */
+.editorial-sticky {
+  display: grid; grid-template-columns: minmax(220px, .8fr) minmax(0,1fr);
+  gap: clamp(26px,6vw,104px); box-sizing:border-box;
+  width:100%; padding: 70px max(24px,calc((100vw - 1200px)/2));
+  background: #034C91;
+}
+.editorial-sticky__rail { min-width:0; }
+.editorial-sticky__sticky {
+  position: sticky; top: 15vh;
+  display: flex; flex-direction:column; align-items:flex-start; gap: 20px;
+  color: #FFE6A4;
+}
+.editorial-sticky__number {
+  font: 600 12px/1.5 "Be Vietnam Pro",sans-serif;
+  letter-spacing: .18em;
+}
+.editorial-sticky__sticky strong {
+  font: 600 clamp(70px,9vw,148px)/.94 "Be Vietnam Pro",sans-serif;
+  letter-spacing: -.11em;
+  -webkit-text-stroke: 1px #FFE6A4;
+  color: transparent;
+}
+.editorial-sticky__spark { font-size: 24px; letter-spacing:.4em; }
+.editorial-sticky__content {
+  display:flex; flex-direction:column; align-items:center; gap:40px; min-width:0;
+}
+.trong-hieu-halftone .editorial-sticky .frame,
+.trong-hieu-halftone .editorial-sticky .p {
+  box-sizing: border-box; width: 100%; max-width: none;
+}
+.trong-hieu-halftone .editorial-sticky .frame {gap:20px;}
+.trong-hieu-halftone .editorial-sticky .frame .div {font-size:clamp(22px,2.4vw,31px);}
+
+/* ============================================================
+   18. EDITORIAL 03 — HAI MANTRA, CHUYỂN CẢNH THAY VÌ FADE
+   ============================================================ */
+.mantra-pair {
+  display:grid; grid-template-columns: 1fr 1fr;
+  width: min(1220px,calc(100% - 48px));
+  gap: clamp(12px,2vw,28px);
+}
+.mantra-pair__card {
+  display:flex; flex-direction:column; justify-content:space-between;
+  min-height: clamp(260px,34vw,500px);
+  box-sizing:border-box; overflow:hidden;
+  padding:clamp(25px,4vw,54px);
+  border-radius: 0;
+  transition: opacity .65s ease, clip-path 1s cubic-bezier(.22,1,.36,1);
+}
+.mantra-pair__card span {
+  font: 600 12px/1.5 "Be Vietnam Pro", sans-serif;
+  letter-spacing:.15em;
+}
+.mantra-pair__card strong {
+  font: italic 600 clamp(27px,4vw,65px)/1.13 "Be Vietnam Pro",sans-serif;
+  letter-spacing:-.075em;
+}
+.mantra-pair__card--one { background: #FFE6A4; color: #0260AF; }
+.mantra-pair__card--two { background: #063666; color: #FFE6A4; }
+.mantra-pair__card em { font-style: normal; text-decoration: underline; text-decoration-thickness: .08em; }
+@media (prefers-reduced-motion: no-preference) {
+  .mantra-pair__card { opacity:0; clip-path: inset(0 100% 0 0); }
+  .mantra-pair__card--two {clip-path:inset(0 0 0 100%);}
+  .mantra-pair__card.has-entered {opacity:1; clip-path:inset(0);}
+}
+
+/* ============================================================
+   19. PARALLAX VÀ NHỊP ẢNH
+   ============================================================ */
+.trong-hieu-halftone img.img.parallax-quote {
+  translate: 0 var(--parallax-y,0px);
+  will-change: translate;
+}
+/* Khác nhịp: 2 ảnh thu vừa cột giữa để tránh tất cả full-bleed */
+.trong-hieu-halftone > img.img[src*="Artboard 1 copy 2.png"],
+.trong-hieu-halftone > img.img[src*="Artboard 4 copyy.png"] {
+  align-self: center;
+}
+/* Tiêu đề chương mở qua mặt nạ, khác ảnh fade thông thường */
+@media (prefers-reduced-motion: no-preference) {
+  .trong-hieu-halftone > img.tieu-de.fx-hidden {
+    opacity: 0; clip-path: inset(0 100% 0 0); transform: none;
+  }
+  .trong-hieu-halftone > img.tieu-de.fx-show {
+    opacity: 1; clip-path: inset(0); transform:none;
+    transition: opacity .5s ease, clip-path .85s cubic-bezier(.22,1,.36,1);
+  }
+}
+.editorial-outro {
+  display:flex; justify-content:space-between; align-items:center;
+  box-sizing:border-box; width:min(1200px,calc(100% - 48px));
+  gap:20px; margin:0 auto 36px; padding:28px 0 42px;
+  border-top:1px solid rgba(255,230,164,.45);
+  color:#FFE6A4;
+  font: 600 11px/1.4 "Be Vietnam Pro",sans-serif;
+  letter-spacing:.09em;
+}
+.editorial-outro a { color:inherit; text-decoration:none; border-bottom:1px solid currentColor; padding-bottom:5px; }
+.editorial-outro a:hover { opacity:.7; }
+
+/* ============================================================
+   20. MOBILE — ĐÚNG NHỮNG GÌ ĐÃ CHỐT
+   ============================================================ */
+@media (max-width: 700px) {
+  .trong-hieu-halftone > img.tieu-de {
+    width: 60vw; max-width:60vw;
+    height:auto; align-self:center; margin-inline:auto;
+  }
+  .trong-hieu-halftone .frame .div {font-size:18px; line-height:1.45;}
+  .trong-hieu-halftone p.p,
+  .trong-hieu-halftone p.tr-l-i,
+  .trong-hieu-halftone p.text-wrapper {font-size:16px; line-height:26px;}
+  .trong-hieu-halftone > .quote-door {
+    width:100%; height:auto; aspect-ratio:auto; overflow:visible;
+  }
+  .quote-door > .quote-door__left,
+  .quote-door > .quote-door__right {display:none !important;}
+  .quote-door > .quote-door__center {
+    position:relative; top:auto; left:auto; right:auto;
+    width:100%; height:auto;
+    opacity:1 !important; transition:none !important;
+  }
+  .quote-door > .quote-door__center > img {
+    width:100% !important; height:auto !important; object-fit:contain;
+  }
+  /* Mobile: timeline luôn hiện, bất kể đã cuộn ảnh bìa hay chưa */
+  .reading-timeline {
+    opacity:1 !important; visibility:visible !important;
+    pointer-events:auto !important; transform:none !important;
+    transition:none !important;
+  }
+  .editorial-family {padding:38px 20px 36px;}
+  .editorial-family__grid {grid-template-columns:1fr; gap:28px;}
+  .editorial-family__label {position:relative; top:auto; gap:11px;}
+  .editorial-family__big {font-size:clamp(28px,8.7vw,48px);}
+  .editorial-family__note {font-size:10px;}
+  .editorial-family__content {gap:24px;}
+  .editorial-sticky {grid-template-columns:1fr; gap:28px; padding:36px 20px;}
+  .editorial-sticky__sticky {position:relative;top:auto;gap:8px;}
+  .editorial-sticky__sticky strong {font-size:clamp(56px,14vw,84px);line-height:.9;}
+  .editorial-sticky__content {gap:24px;}
+  .mantra-pair {grid-template-columns:1fr; width:calc(100% - 32px); gap:12px;}
+  .mantra-pair__card {min-height:220px; padding:24px;}
+  .mantra-pair__card strong {font-size:clamp(30px,8vw,48px);}
+  .trong-hieu-halftone > img.img[src*="Artboard 1 copy 2.png"],
+  .trong-hieu-halftone > img.img[src*="Artboard 4 copyy.png"] {width:100%;}
+  .editorial-outro {flex-direction:column; align-items:flex-start; margin-bottom:108px;}
+}
+
+/* Desktop total space: 40px gap + 20px bottom = 60px
+   Mobile total space: 24px gap + 6px bottom = 30px */
+.trong-hieu-halftone .frame + p.p,
+.trong-hieu-halftone .frame + p.tr-l-i,
+.trong-hieu-halftone .frame + p.text-wrapper {margin-bottom:20px;}
+@media (max-width:700px) {
+  .trong-hieu-halftone .frame + p.p,
+  .trong-hieu-halftone .frame + p.tr-l-i,
+  .trong-hieu-halftone .frame + p.text-wrapper {margin-bottom:6px;}
+}
+@media (prefers-reduced-motion: reduce) {
+  .trong-hieu-halftone img.img.parallax-quote {translate:none !important;}
+  .mantra-pair__card {opacity:1 !important;clip-path:none !important;transition:none !important;}
+  .quote-door__left,.quote-door__right {transform:none !important;transition:none !important;}
+  .quote-door__center {opacity:1 !important;}
+  .trong-hieu-halftone .qa-motion {opacity:1 !important;transform:none !important;filter:none !important;}
+}
+
+/* ============================================================
+   21 / 22 / 23 — QUESTION STICKY LEFT, ANSWER SCROLLS RIGHT
+   Only these three questions use the two-column layout.
+   ============================================================ */
+.trong-hieu-halftone > .sticky-qa {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1.28fr);
+  gap: clamp(32px, 5vw, 88px);
+  align-items: stretch;
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto 20px;
+  padding: 0;
+}
+
+/* Question stays within its own section; reaches bottom then scrolls away. */
+.trong-hieu-halftone .sticky-qa > .frame {
+  position: sticky;
+  top: clamp(70px, 15vh, 145px);
+  align-self: start;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  gap: clamp(12px, 2vw, 22px);
+}
+
+.trong-hieu-halftone .sticky-qa > .frame .div {
+  font-size: clamp(21px, 2.25vw, 31px);
+  line-height: 1.35;
+}
+
+.trong-hieu-halftone .sticky-qa > p.p {
+  box-sizing: border-box;
+  align-self: start;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+}
+
+/* Question 23 retains the deep-blue editorial block background. */
+.trong-hieu-halftone > .sticky-qa--featured {
+  width: 100%;
+  padding: clamp(50px, 6vw, 84px) max(24px, calc((100vw - 1180px) / 2));
+  background: #034C91;
+  margin-bottom: 20px;
+}
 
 @media (max-width: 700px) {
+  .trong-hieu-halftone > .sticky-qa {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    width: calc(100% - 32px);
+    margin-bottom: 6px;
+  }
 
-  .trong-hieu-halftone > .quote-door {
+  .trong-hieu-halftone > .sticky-qa--featured {
     width: 100%;
-    height: auto;
-    aspect-ratio: auto;
-    overflow: visible;
+    padding: 36px 16px;
+    margin-bottom: 6px;
   }
 
-  /* Ẩn ảnh trái và phải */
-  .quote-door > .quote-door__left,
-  .quote-door > .quote-door__right {
-    display: none !important;
-  }
-
-  /* Ảnh giữa chiếm toàn bộ chiều rộng */
-  .quote-door > .quote-door__center {
+  /* Avoid tiny sticky column or overlap on phone: normal reading flow. */
+  .trong-hieu-halftone .sticky-qa > .frame {
     position: relative;
     top: auto;
-    left: auto;
-    right: auto;
-    width: 100%;
-    height: auto;
-
-    opacity: 1 !important;
-    transition: none !important;
+    gap: 16px;
   }
-
-  .quote-door > .quote-door__center > img {
-    display: block;
-    width: 100% !important;
-    height: auto !important;
-    object-fit: contain;
+  .trong-hieu-halftone .sticky-qa > .frame .div {
+    font-size: 18px;
+    line-height: 1.45;
   }
 }
+
+
+
 
 
 
 /* ==========================================
-   TỐI ƯU TYPOGRAPHY MOBILE
+   MANTRA SWAP - FULL WIDTH
+   ========================================== */
+
+.trong-hieu-halftone > .mantra-swap {
+  position: relative;
+
+  width: 100vw;
+  max-width: none;
+
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+/* Khung thiết kế */
+
+.trong-hieu-halftone .mantra-swap__stage {
+  position: relative;
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  padding: 0;
+  margin: 0;
+  border: 0;
+
+  isolation: isolate;
+  overflow: hidden;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* ==========================================
+   ARTBOARD 13 - ẢNH NỀN
+   ========================================== */
+
+.trong-hieu-halftone .mantra-swap__bg {
+  position: relative;
+  display: block;
+
+  width: 100%;
+  height: auto;
+  max-width: none;
+
+  z-index: 0;
+}
+
+/* ==========================================
+   ARTBOARD 11 VÀ 12
+   GIỮ NGUYÊN BỐ CỤC TRONG FILE ẢNH
+   ========================================== */
+
+.trong-hieu-halftone .mantra-swap__photo {
+  position: absolute;
+  display: block;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: auto;
+  max-width: none;
+
+  object-fit: contain;
+
+  transform-origin: center center;
+
+  transition:
+    transform 0.9s cubic-bezier(.22, 1, .36, 1),
+    z-index 0s 0.30s;
+
+  will-change: transform;
+}
+
+/* ==========================================
+   TRẠNG THÁI BAN ĐẦU
+   ========================================== */
+
+/* Artboard 11 - ảnh phía trước */
+
+.mantra-swap__photo--front {
+  z-index: 3;
+
+  transform:
+    translate(0, 0)
+    rotate(0deg)
+    scale(1);
+}
+
+/* Artboard 12 - ảnh phía sau */
+
+.mantra-swap__photo--back {
+  z-index: 2;
+
+  transform:
+    translate(0, 0)
+    rotate(0deg)
+    scale(1);
+}
+
+/* ==========================================
+   HOVER - HOÁN ĐỔI HAI ẢNH
+   ========================================== */
+
+/* Artboard 11:
+   Thu nhỏ, xoay phải và dịch sang phía sau */
+
+.mantra-swap.is-swapped
+.mantra-swap__photo--front {
+  z-index: 2;
+
+  transform:
+    translate(5.04%, 1.48%)
+    rotate(9.54deg)
+    scale(0.77996875);
+}
+
+/* Artboard 12:
+   Phóng lớn, xoay trái và dịch lên phía trước */
+
+.mantra-swap.is-swapped
+.mantra-swap__photo--back {
+  z-index: 3;
+
+  transform:
+    translate(-7.02%, -2.64%)
+    rotate(-9.86deg)
+    scale(1.31033594);
+}
+
+/* ==========================================
+   TYPOGRAPHY
+   ========================================== */
+
+.mantra-swap__text-wrap {
+  position: absolute;
+
+  left: 47%;
+  top: 57%;
+
+  width: 48%;
+  height: 35%;
+
+  transform: translateY(-10%);
+
+  z-index: 4;
+  pointer-events: none;
+}
+
+.mantra-swap__text {
+  position: absolute;
+
+  left: 0;
+  top: 0;
+
+  display: block;
+
+  font-family: "Anton", Impact, sans-serif;
+  font-size: clamp(32px, 8vw, 92px);
+  font-weight: 100;
+  line-height: 0.98;
+  letter-spacing: 0.025em;
+
+  color: #FFE6A4;
+  text-align: left;
+
+  transition:
+    opacity 0.4s ease,
+    transform 0.65s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Chữ ban đầu */
+
+.mantra-swap__text--first {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Chữ thứ hai */
+
+.mantra-swap__text--second {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* Đổi chữ khi hover */
+
+.mantra-swap.is-swapped
+.mantra-swap__text--first {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+
+.mantra-swap.is-swapped
+.mantra-swap__text--second {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================
+   MOBILE
    ========================================== */
 
 @media (max-width: 700px) {
 
-  /* 1. Tiêu đề chương SVG: rộng 60%, căn giữa */
-  .trong-hieu-halftone > img.tieu-de {
-    width: 60vw;
-    max-width: 60vw;
+  .trong-hieu-halftone .mantra-swap__stage {
+    width: 100%;
     height: auto;
-
-    align-self: center;
-    margin-left: auto;
-    margin-right: auto;
   }
 
-  /* 2. Thu nhỏ chữ câu hỏi */
-  .trong-hieu-halftone .frame .div {
-    font-size: 18px;
-    line-height: 1.45;
+  .mantra-swap__text {
+    font-size: 5.8vw;
+    line-height: 1;
   }
-
-  /* 3. Thu nhỏ chữ câu trả lời */
-  .trong-hieu-halftone > p.p,
-  .trong-hieu-halftone > p.tr-l-i,
-  .trong-hieu-halftone > p.text-wrapper {
-    font-size: 16px;
-    line-height: 26px;
-  }
-
 }
 
-/* MOBILE: TIMELINE HIỆN NGAY TỪ ĐẦU */
+/* ==========================================
+   REDUCED MOTION
+   ========================================== */
 
-@media (max-width: 700px) {
-  .reading-timeline {
-    opacity: 1 !important;
-    visibility: visible !important;
-    pointer-events: auto !important;
-    transform: translateY(0) !important;
+@media (prefers-reduced-motion: reduce) {
+
+  .mantra-swap__photo,
+  .mantra-swap__text {
     transition: none !important;
   }
 }
